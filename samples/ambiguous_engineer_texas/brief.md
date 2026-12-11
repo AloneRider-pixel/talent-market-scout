@@ -1,25 +1,25 @@
 # Talent market brief: Software engineer in Austin
 
-In Austin, the recent sample of 11 software engineering postings shows a mix of on‑site, hybrid and remote roles, with a median disclosed salary of $207,500 per year. While only one posting revealed compensation, the demand spans junior to senior levels and cloud‑native expertise is common.
+In Austin, 11 software engineering postings were analyzed over the past month, showing a mix of on‑site, hybrid, and remote roles. About 55% of the listings are senior‑level positions, suggesting a competitive environment for experienced engineers. Remote and hybrid work are common, and only one posting disclosed a salary of $207,500 per year.
 
 ## Insights
 
 | Insight | Confidence | Postings behind it |
 | --- | --- | --- |
-| 11 relevant postings from 10 employers in the search window. The sample includes a modest number of postings, indicating a limited but active pool of opportunities. | medium | 11 |
-| 5 of 11 dated postings (45%) went up in the last 14 days. All listings were posted within the past month, showing very recent hiring activity. | medium | 11 |
-| Only 1 of 11 postings disclose pay ($207,500 per year); too few for a range. Only a single posting disclosed salary, so compensation data is limited. | low | 1 |
-| Python is the most requested skill, named in 6 of 11 postings (55%). Python, AWS, Git, Go, and SQL are the most frequently requested skills. | medium | 6 |
+| 11 relevant postings from 10 employers in the search window | medium | 11 |
+| 5 of 11 dated postings (45%) went up in the last 14 days | medium | 11 |
+| Only 1 of 11 postings disclose pay ($207,500 per year); too few for a range | low | 1 |
+| Python is the most requested skill, named in 6 of 11 postings (55%). Employers most frequently require Python, AWS, Git, Go, and SQL. | medium | 6 |
 
 ## Recommendation
 
-- **Title to advertise:** Software Engineer – Backend & Platform
+- **Title to advertise:** Software Engineer – Backend (Python/AWS)
 - **Salary band:** Only 1 posting disclosed pay ($207,500 per year); treat it as a single data point
 - **Skills to lead the job description with:** Python, AWS, Git, Go, SQL
 
 ## Hiring outlook
 
-**Competitive.** With 11 recent postings and over half of them at senior or higher levels, the market appears competitive.
+**Competitive.** With 11 recent postings and 54.5% senior titles, the market appears competitive for software engineers in Austin.
 
 ## Numbers behind the brief
 
@@ -32,14 +32,18 @@ In Austin, the recent sample of 11 software engineering postings shows a mix of 
 
 ## Run notes
 
-- Intake: The term 'Engineer' is ambiguous across disciplines and 'Texas' could refer to the state or a specific city.
-- Asked 2 clarifying question(s) and resumed with answers.
-- Plan: 3 title variant(s), 45-day window.
-- Fetch: 4 tool call(s), 41 raw postings, 22 after removing 19 duplicate(s).
+- Intake: Both the role "Engineer" and the location "Texas" are ambiguous and could refer to many disciplines or specific cities.
+- Asked 3 clarifying question(s) and resumed with answers.
+- Plan: 4 title variant(s), 45-day window.
+- Fetch: 4 tool call(s), 36 raw postings, 22 after removing 14 duplicate(s).
 - Analysed 11 postings after dropping 11 outside the requested location.
 - Outlook 'Competitive' with medium confidence, from posting volume and seniority mix.
-- Asked: What type of engineering role are you looking for (e.g., software, civil, mechanical)? Answered: Software engineering, mainly backend and platform roles.
-- Asked: Do you mean Texas the state or a specific city within Texas? Answered: Austin, Texas is the metro I mean, not the whole state.
+- An interpretation for 'demand' was dropped because it restated a number.
+- An interpretation for 'recency' was dropped because it restated a number.
+- An interpretation for 'pay' was dropped because it restated a number.
+- Asked: What type of engineering role are you looking for (e.g., software, civil, mechanical, etc.)? Answered: Software engineering, mainly backend and platform roles.
+- Asked: Are you targeting a specific city in Texas or the state overall? Answered: Austin, Texas is the metro I mean, not the whole state.
+- Asked: Do you have a preferred seniority level (e.g., junior, mid, senior)? Answered: Mid-level, around 3 to 5 years of experience. On-site or hybrid is fine.
 - 11 postings analysed, 1 with pay disclosed.
 
 ---

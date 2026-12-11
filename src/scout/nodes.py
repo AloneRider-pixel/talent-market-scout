@@ -8,6 +8,7 @@ the graph pauses are `clarify` and `review_plan`, both through interrupt().
 from __future__ import annotations
 
 import logging
+import re
 from typing import Any, Callable
 
 from langchain_core.messages import HumanMessage, SystemMessage, ToolMessage
@@ -525,6 +526,8 @@ def build_brief(state: ScoutState) -> dict:
     if not any(char.isdigit() for char in draft.summary):
         notes.append("The summary contains no figure from the statistics.")
 
+    summary = _scrub_single_point(draft.summary.strip(), stats, notes)
+
     run_notes = list(state.get("run_notes", [])) + notes
     for pair in state.get("answers", []):
         run_notes.append(f"Asked: {pair['question']} Answered: {pair['answer']}")
@@ -543,7 +546,7 @@ def build_brief(state: ScoutState) -> dict:
             "broaden_rounds": state.get("broaden_rounds", 0),
             "provider_errors": state.get("provider_errors", []),
         },
-        summary=draft.summary.strip(),
+        summary=summary,
         insights=insights,
         recommendations=Recommendation(
             title=draft.recommended_title,
@@ -556,6 +559,17 @@ def build_brief(state: ScoutState) -> dict:
         stats=stats,
     )
     return {"brief": brief.model_dump(), "brief_md": render_markdown(brief)}
+
+
+def _scrub_single_point(summary: str, stats: MarketStats, notes: list[str]) -> str:
+    """A median of one disclosed salary is not a median. Say it plainly instead."""
+    if stats.salary.disclosed >= 3 or "median" not in summary.lower():
+        return summary
+    fixed = re.sub(r"median disclosed (salary|pay)", r"the single disclosed \1", summary, flags=re.I)
+    fixed = re.sub(r"median (salary|pay)", r"the single disclosed \1", fixed, flags=re.I)
+    if fixed != summary:
+        notes.append("The summary called a single disclosed salary a median; it was reworded.")
+    return fixed
 
 
 def _fallback_draft(stats: MarketStats, insights: list, outlook: str) -> BriefDraft:

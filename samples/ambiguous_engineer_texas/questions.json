@@ -4,12 +4,16 @@
   ],
   "qa": [
     {
-      "question": "What type of engineering role are you looking for (e.g., software, civil, mechanical)?",
+      "question": "What type of engineering role are you looking for (e.g., software, civil, mechanical, etc.)?",
       "answer": "Software engineering, mainly backend and platform roles."
     },
     {
-      "question": "Do you mean Texas the state or a specific city within Texas?",
+      "question": "Are you targeting a specific city in Texas or the state overall?",
       "answer": "Austin, Texas is the metro I mean, not the whole state."
+    },
+    {
+      "question": "Do you have a preferred seniority level (e.g., junior, mid, senior)?",
+      "answer": "Mid-level, around 3 to 5 years of experience. On-site or hybrid is fine."
     }
   ]
 }
