@@ -1,0 +1,137 @@
+"""Graph tests that need no model and no network.
+
+The model is replaced by a fake that returns canned Pydantic objects, and the
+jobs tool by a fake that returns fixed postings. That is enough to exercise the
+two routing decisions, both pauses, and the widening budget.
+"""
+
+from __future__ import annotations
+
+import json
+
+import pytest
+from langchain_core.messages import AIMessage
+from langgraph.types import Command
+
+from scout import nodes
+from scout.graph import build_graph
+from scout.models import AmbiguityCheck, BatchObservation, BriefDraft, HiringRequest, IntakeResult, SearchPlan
+from scout.normalize import parse_salary
+from scout.models import Posting
+from scout.state import initial_state
+
+
+class FakeModel:
+    """Answers the tool-calling loop with one tool call, then stops."""
+
+    def __init__(self, calls: int = 1):
+        self.calls = calls
+        self.seen = 0
+
+    def invoke(self, messages):
+        self.seen += 1
+        if self.seen <= self.calls:
+            return AIMessage(
+                content="",
+                tool_calls=[{"name": "search_jobs", "args": {"role": "Data Analyst", "location": "Austin", "limit": 20}, "id": f"c{self.seen}"}],
+            )
+        return AIMessage(content="done")
+
+
+class FakeTool:
+    def __init__(self, collector, postings):
+        self.collector = collector
+        self.postings = postings
+
+    def invoke(self, args):
+        self.collector.extend(self.postings)
+        return json.dumps({"returned": len(self.postings), "providers": [{"provider": "fake", "query": "x", "location": "y", "returned": len(self.postings)}], "errors": [], "sample": []})
+
+
+def _postings(n: int, title="Data Analyst", city="Bengaluru"):
+    return [
+        Posting(
+            provider="fake", provider_id=str(i), title=title, company=f"Co{i}", city=city,
+            location_raw=city, posted_at="2026-12-01T00:00:00Z", salary=parse_salary("12-18 LPA") if i % 3 == 0 else None,
+        )
+        for i in range(n)
+    ]
+
+
+@pytest.fixture
+def patched(monkeypatch):
+    def fake_structured(schema, messages, llm=None, attempts=4):
+        if schema is IntakeResult:
+            return IntakeResult(
+                request=HiringRequest(role="Data Analyst", location="Bangalore"),
+                check=AmbiguityCheck(is_ambiguous=False, reason="Clear title and city.", questions=[]),
+            )
+        if schema is SearchPlan:
+            return SearchPlan(title_variants=["Data Analyst"], location="Bangalore, India", target_postings=20, min_postings=5, rationale="one variant")
+        if schema is HiringRequest:
+            return HiringRequest(role="Software Engineer", location="Austin, Texas", seniority="mid")
+        if schema is BatchObservation:
+            return BatchObservation(batch_index=0, observations=["Most postings ask for SQL."])
+        if schema is BriefDraft:
+            return BriefDraft(summary="12 postings in Bangalore.", insight_notes={}, recommended_title="Data Analyst", top_skills=["SQL"], outlook_reason="Volume is moderate.")
+        raise AssertionError(f"unexpected schema {schema}")
+
+    monkeypatch.setattr(nodes, "structured", fake_structured)
+    monkeypatch.setattr(nodes, "tool_llm", lambda tools, cfg=None: FakeModel())
+    monkeypatch.setattr(
+        nodes, "build_search_tool", lambda collector, providers=("workable",): FakeTool(collector, _postings(8))
+    )
+
+
+def test_clear_request_runs_end_to_end(patched):
+    graph = build_graph()
+    result = graph.invoke(initial_state("Data Analyst in Bangalore"), {"configurable": {"thread_id": "t1"}})
+    assert result["brief"]["request"]["role"] == "Data Analyst"
+    assert result["brief"]["stats"]["n_postings"] == 8
+    assert result["broaden_rounds"] == 0
+
+
+def test_ambiguous_request_pauses_then_resumes(patched, monkeypatch):
+    def ambiguous_structured(schema, messages, llm=None, attempts=4):
+        if schema is IntakeResult:
+            return IntakeResult(
+                request=HiringRequest(role="Engineer", location="Texas"),
+                check=AmbiguityCheck(is_ambiguous=True, reason="Which engineering?", questions=["Which kind of engineer?", "Which city in Texas?"]),
+            )
+        return patched_original(schema, messages, llm, attempts)
+
+    patched_original = nodes.structured
+    monkeypatch.setattr(nodes, "structured", ambiguous_structured)
+
+    graph = build_graph()
+    config = {"configurable": {"thread_id": "t2"}}
+    first = graph.invoke(initial_state("Engineer, Texas"), config)
+    assert first["__interrupt__"], "the graph should pause for clarifying questions"
+    assert first["__interrupt__"][0].value["type"] == "clarify"
+
+    answers = [{"question": "Which kind of engineer?", "answer": "Software engineer"}, {"question": "Which city in Texas?", "answer": "Austin"}]
+    second = graph.invoke(Command(resume=answers), config)
+    assert second["answers"][0]["answer"] == "Software engineer"
+    assert second["brief"]["request"]["role"] == "Software Engineer"  # the fake merge applied the answers
+
+
+def test_widening_stops_at_two_attempts(patched, monkeypatch):
+    monkeypatch.setattr(nodes, "build_search_tool", lambda collector, providers=("workable",): FakeTool(collector, _postings(1)))
+    graph = build_graph()
+    result = graph.invoke(initial_state("Data Analyst in Bangalore"), {"configurable": {"thread_id": "t3"}})
+    assert result["broaden_rounds"] == 2
+    assert result["brief"]["stats"]["n_postings"] == 1
+
+
+def test_plan_review_pause_when_enabled(patched):
+    from scout.config import Settings
+
+    cfg = Settings()
+    cfg.review_plan = True
+    graph = build_graph(cfg)
+    config = {"configurable": {"thread_id": "t4"}}
+    first = graph.invoke(initial_state("Data Analyst in Bangalore"), config)
+    assert first["__interrupt__"][0].value["type"] == "plan_review"
+    second = graph.invoke(Command(resume={"approved": True}), config)
+    assert second["plan_approved"] is True
+    assert "brief" in second

@@ -1,0 +1,15 @@
+{
+  "pauses": [
+    "clarify"
+  ],
+  "qa": [
+    {
+      "question": "What type of engineering role are you looking for (e.g., software, civil, mechanical)?",
+      "answer": "Software engineering, mainly backend and platform roles."
+    },
+    {
+      "question": "Do you mean Texas the state or a specific city within Texas?",
+      "answer": "Austin, Texas is the metro I mean, not the whole state."
+    }
+  ]
+}

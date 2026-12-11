@@ -1,0 +1,198 @@
+{
+  "request": {
+    "role": "Software engineer",
+    "location": "Austin",
+    "seniority": null,
+    "remote_ok": null,
+    "currency": null,
+    "notes": "User is interested in backend and platform software engineering roles."
+  },
+  "search": {
+    "plan": {
+      "title_variants": [
+        "Backend Software Engineer",
+        "Platform Engineer",
+        "Software Engineer"
+      ],
+      "location": "Austin, Texas, USA",
+      "date_window_days": 45,
+      "target_postings": 50,
+      "min_postings": 12,
+      "rationale": "These titles focus on backend and platform responsibilities, matching the user's interest. A 45‑day window in Austin provides enough recent postings to assess the local market."
+    },
+    "queries": [
+      {
+        "provider": "workable",
+        "query": "Backend Software Engineer",
+        "location": "Austin, Texas, USA",
+        "returned": 10
+      },
+      {
+        "provider": "workable",
+        "query": "Platform Engineer",
+        "location": "Austin, Texas, USA",
+        "returned": 5
+      },
+      {
+        "provider": "workable",
+        "query": "Backend Software Engineer",
+        "location": "Austin, Texas, USA",
+        "returned": 10
+      },
+      {
+        "provider": "workable",
+        "query": "Software Engineer",
+        "location": "Austin, Texas, USA",
+        "returned": 16
+      }
+    ],
+    "postings_fetched": 11,
+    "broaden_rounds": 0,
+    "provider_errors": []
+  },
+  "summary": "In Austin, the recent sample of 11 software engineering postings shows a mix of on‑site, hybrid and remote roles, with a median disclosed salary of $207,500 per year. While only one posting revealed compensation, the demand spans junior to senior levels and cloud‑native expertise is common.",
+  "insights": [
+    {
+      "key": "demand",
+      "statement": "11 relevant postings from 10 employers in the search window. The sample includes a modest number of postings, indicating a limited but active pool of opportunities.",
+      "evidence_n": 11,
+      "confidence": "medium"
+    },
+    {
+      "key": "recency",
+      "statement": "5 of 11 dated postings (45%) went up in the last 14 days. All listings were posted within the past month, showing very recent hiring activity.",
+      "evidence_n": 11,
+      "confidence": "medium"
+    },
+    {
+      "key": "pay",
+      "statement": "Only 1 of 11 postings disclose pay ($207,500 per year); too few for a range. Only a single posting disclosed salary, so compensation data is limited.",
+      "evidence_n": 1,
+      "confidence": "low"
+    },
+    {
+      "key": "skills",
+      "statement": "Python is the most requested skill, named in 6 of 11 postings (55%). Python, AWS, Git, Go, and SQL are the most frequently requested skills.",
+      "evidence_n": 6,
+      "confidence": "medium"
+    }
+  ],
+  "recommendations": {
+    "title": "Software Engineer – Backend & Platform",
+    "salary_band": "Only 1 posting disclosed pay ($207,500 per year); treat it as a single data point",
+    "top_skills": [
+      "Python",
+      "AWS",
+      "Git",
+      "Go",
+      "SQL"
+    ]
+  },
+  "outlook": "Competitive",
+  "outlook_reason": "With 11 recent postings and over half of them at senior or higher levels, the market appears competitive.",
+  "run_notes": [
+    "Intake: The term 'Engineer' is ambiguous across disciplines and 'Texas' could refer to the state or a specific city.",
+    "Asked 2 clarifying question(s) and resumed with answers.",
+    "Plan: 3 title variant(s), 45-day window.",
+    "Fetch: 4 tool call(s), 41 raw postings, 22 after removing 19 duplicate(s).",
+    "Analysed 11 postings after dropping 11 outside the requested location.",
+    "Outlook 'Competitive' with medium confidence, from posting volume and seniority mix.",
+    "Asked: What type of engineering role are you looking for (e.g., software, civil, mechanical)? Answered: Software engineering, mainly backend and platform roles.",
+    "Asked: Do you mean Texas the state or a specific city within Texas? Answered: Austin, Texas is the metro I mean, not the whole state.",
+    "11 postings analysed, 1 with pay disclosed."
+  ],
+  "stats": {
+    "n_postings": 11,
+    "n_after_location_filter": 11,
+    "date_oldest": "2026-11-03",
+    "date_newest": "2026-12-09",
+    "n_employers": 10,
+    "top_employers": [
+      [
+        "Rockstar",
+        2
+      ],
+      [
+        "Actionstep",
+        1
+      ],
+      [
+        "Invicti Security",
+        1
+      ],
+      [
+        "Jiffy",
+        1
+      ],
+      [
+        "Senseye",
+        1
+      ],
+      [
+        "BlueFlag LLP",
+        1
+      ]
+    ],
+    "workplace_mix": {
+      "hybrid": 4,
+      "remote": 2,
+      "on_site": 5
+    },
+    "salary": {
+      "currency": "USD",
+      "period": "year",
+      "disclosed": 1,
+      "share_disclosed": 0.091,
+      "median": 207500.0,
+      "p25": 207500.0,
+      "p75": 207500.0,
+      "excluded_other_currency": 0
+    },
+    "top_skills": [
+      {
+        "skill": "Python",
+        "postings": 6,
+        "share": 0.545
+      },
+      {
+        "skill": "AWS",
+        "postings": 5,
+        "share": 0.455
+      },
+      {
+        "skill": "Git",
+        "postings": 5,
+        "share": 0.455
+      },
+      {
+        "skill": "Go",
+        "postings": 5,
+        "share": 0.455
+      },
+      {
+        "skill": "SQL",
+        "postings": 5,
+        "share": 0.455
+      },
+      {
+        "skill": "JavaScript",
+        "postings": 4,
+        "share": 0.364
+      },
+      {
+        "skill": "TypeScript",
+        "postings": 4,
+        "share": 0.364
+      },
+      {
+        "skill": "ETL",
+        "postings": 4,
+        "share": 0.364
+      }
+    ],
+    "seniority_hits": {
+      "senior_titles": 6.0,
+      "share": 0.545
+    }
+  }
+}
