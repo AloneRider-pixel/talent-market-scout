@@ -9,6 +9,8 @@ Built with LangGraph and LangChain. Every number in the brief is computed in Pyt
 from the postings that were fetched. The model writes sentences around those numbers;
 it never produces one.
 
+![The Talent Market Scout graph: intake, an optional clarifying pause, plan, fetch, a broaden loop when postings are too few, then Python-computed statistics and the brief](docs/graph.svg)
+
 ## What it produces
 
 Two artefacts from one run: `brief.json` (Pydantic model, same shape every time) and
