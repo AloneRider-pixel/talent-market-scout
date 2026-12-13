@@ -66,5 +66,5 @@ def test_empty_results_produce_an_honest_brief(monkeypatch):
     result = _run(monkeypatch, lambda *a, **k: {"jobs": []}, "f2")
     assert result["brief"]["stats"]["n_postings"] == 0
     assert any("No relevant postings" in insight["statement"] for insight in result["brief"]["insights"])
-    assert result["brief"]["outlook"] in {"Favourable", "Competitive", "Hard to fill"}
+    assert result["brief"]["outlook"] == "Insufficient evidence"
     assert not result["brief"]["search"]["provider_errors"], "an empty list is not an error"

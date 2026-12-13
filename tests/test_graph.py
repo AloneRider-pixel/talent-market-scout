@@ -140,3 +140,14 @@ def test_plan_review_pause_when_enabled(patched):
     second = graph.invoke(Command(resume={"approved": True}), config)
     assert second["plan_approved"] is True
     assert "brief" in second
+
+
+def test_clarified_city_is_preserved_by_both_widenings(patched):
+    state = {"location_locked": True, "plan": SearchPlan(
+        title_variants=["Software Engineer"], location="Austin, Texas", rationale="Test"
+    ).model_dump(), "postings": []}
+    first = nodes.broaden(state)
+    second = nodes.broaden({**state, **first})
+    assert [p["plan"]["location"] for p in (first, second)] == ["Austin, Texas"] * 2
+    assert [p["plan"]["date_window_days"] for p in (first, second)] == [90, 135]
+    assert all(p["plan"]["title_variants"] == ["Software Engineer"] for p in (first, second))

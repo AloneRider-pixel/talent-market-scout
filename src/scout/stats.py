@@ -240,6 +240,8 @@ def outlook_label(stats: MarketStats) -> tuple[Outlook, Confidence]:
     n = stats.n_postings
     employers = stats.n_employers
     senior = stats.seniority_hits.get("share", 0.0)
+    if n < 6:
+        return "Insufficient evidence", "low"
     if n >= 25 and senior >= 0.35:
         label: Outlook = "Hard to fill"
     elif n >= 25 or employers >= 12 or (senior >= 0.35 and n >= 10):

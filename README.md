@@ -33,6 +33,6 @@ On the second run, answer `Mid-level Software Engineer, 3 to 5 years` and `Austi
 - [Ambiguous request](samples/ambiguous_engineer_texas/transcript.md): two questions, same-thread resume, and the tool queries run after the answer.
 - [Thin request](samples/thin_technical_writer_coimbatore/transcript.md): two widening attempts, then a brief that flags wider geography and thin evidence.
 
-These are saved live-source runs in keyless mode. Results can change as postings change. [Design write-up](WRITEUP.md) and [screen-share rehearsal](REHEARSAL.md).
+The clear and Austin briefs use Groq (`openai/gpt-oss-20b`) for schema-validated narrative over live Workable results. The transcripts log when rate limits switched tool selection to the planned-query fallback. The thin example is a live keyless run. Results can change as postings change. A specific city supplied during clarification stays fixed; widening extends only the date window. Samples below six relevant postings get no directional outlook. [Design write-up](WRITEUP.md) and [screen-share rehearsal](REHEARSAL.md).
 
 **Limits:** One board is a sample, not the market. It does not show candidate supply, and sparse pay evidence is not a salary benchmark. The in-memory checkpoint does not survive a restart.

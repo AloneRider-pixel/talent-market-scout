@@ -18,7 +18,7 @@
 
 ## Hiring outlook
 
-**Favourable.** 1 postings from 1 employers, with 0% senior titles.
+**Insufficient evidence.** Too few relevant postings to assess hiring difficulty.
 
 ## Numbers behind the brief
 
@@ -31,16 +31,16 @@
 
 - Intake: The title and the location are specific enough to search.
 - Plan: 2 title variant(s), 45-day window.
-- Fetch: 2 tool call(s), 0 postings returned, 0 kept after removing 0 duplicate(s): Overlapping searches can return the same URL; similar company, title and city also count as a match.
+- Fetch: 1 tool call(s), 0 postings returned, 0 kept after removing 0 duplicate(s): Overlapping searches can return the same URL; similar company, title and city also count as a match.
 - Screening: 0 of 0 kept (title relevance dropped 0, other locations 0, older than 45 days 0).
 - Broadened the search (attempt 1 of 2) after 0 relevant postings, below the minimum of 12: date window 45 -> 90 days
-- Fetch: 2 tool call(s), 0 postings returned, 0 kept after removing 0 duplicate(s): Overlapping searches can return the same URL; similar company, title and city also count as a match.
+- Fetch: 1 tool call(s), 0 postings returned, 0 kept after removing 0 duplicate(s): Overlapping searches can return the same URL; similar company, title and city also count as a match.
 - Screening: 0 of 0 kept (title relevance dropped 0, other locations 0, older than 90 days 0).
 - Broadened the search (attempt 2 of 2) after 0 relevant postings, below the minimum of 12: location Coimbatore, India -> India; date window 90 -> 180 days
-- Fetch: 2 tool call(s), 3 postings returned, 3 kept after removing 0 duplicate(s): Overlapping searches can return the same URL; similar company, title and city also count as a match.
+- Fetch: 1 tool call(s), 3 postings returned, 3 kept after removing 0 duplicate(s): Overlapping searches can return the same URL; similar company, title and city also count as a match.
 - Screening: 1 of 3 kept (title relevance dropped 2, other locations 0, older than 180 days 0).
 - Analysed 1 postings after dropping 0 outside the requested location.
-- Outlook 'Favourable' with low confidence, from posting volume and seniority mix.
+- Outlook 'Insufficient evidence' with low confidence, from posting volume and seniority mix.
 - The brief text came from the fallback path; the model was not configured or did not return valid output.
 - Recommended skills were taken from the computed list; the model's picks were not in it.
 - No clarifying questions were needed.

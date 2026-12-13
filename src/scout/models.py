@@ -15,7 +15,7 @@ from typing import Literal, Optional
 from pydantic import BaseModel, Field, field_validator
 
 Confidence = Literal["high", "medium", "low"]
-Outlook = Literal["Favourable", "Competitive", "Hard to fill"]
+Outlook = Literal["Favourable", "Competitive", "Hard to fill", "Insufficient evidence"]
 Period = Literal["year", "month", "hour", "day", "unknown"]
 
 

@@ -21,6 +21,7 @@ class ScoutState(TypedDict, total=False):
     ambiguity: dict             # written by intake (AmbiguityCheck)
     questions: list[str]        # written by intake, shown to the user by clarify
     answers: list[dict]         # written by clarify (list of QAPair)
+    location_locked: bool       # clarify: an explicitly answered city stays fixed
     assumptions: list[str]      # written by clarify when an answer was vague
 
     # --- search plan -------------------------------------------------------

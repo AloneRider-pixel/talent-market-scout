@@ -34,9 +34,9 @@ def test_relevance_filter_drops_other_jobs():
     assert dropped == 1
 
 
-def test_thin_volume_is_favourable_and_large_volume_is_competitive():
+def test_thin_volume_has_insufficient_evidence_and_large_senior_sample_is_hard_to_fill():
     thin = compute_stats([_posting() for _ in range(5)], "Bengaluru", None, role="Data Analyst")[0]
-    assert outlook_label(thin)[0] == "Favourable"
+    assert outlook_label(thin)[0] == "Insufficient evidence"
     many = compute_stats(
         [_posting(company=f"Co{i}", title="Senior Data Analyst") for i in range(30)], "Bengaluru", None, role="Data Analyst"
     )[0]

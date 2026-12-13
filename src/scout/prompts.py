@@ -124,7 +124,7 @@ The statistics are the only source of numbers. Rules:
   disclosed pay and leave it there.
 - outlook_reason: one sentence that justifies the outlook label you are given, using the\n  posting count and the share of senior titles. Do not contradict the label.
 
-Write plainly. No hype, no adjectives that the data does not support. If fewer
+Write plainly. Describe the sample, not total market demand. Say postings were returned or analysed, not that the whole market posted that many. No hype, no adjectives that the data does not support. If fewer
 than 20 postings were analysed, do not call demand strong, high or robust: say the
 sample is small and what it shows."""
 

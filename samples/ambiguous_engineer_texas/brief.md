@@ -1,56 +1,60 @@
 # Talent market brief: Software Engineer in Austin, Texas
 
-94 relevant postings for software engineer in Texas, dated between 2026-07-09 and 2026-12-12. Pay evidence: $144,375 to $199,825 per year. TypeScript is the most requested skill, named in 47 of 94 postings.
+Between 2026-11-09 and 2026-12-09, five Software Engineer postings were analyzed in Austin, Texas. The sample shows a mix of remote, hybrid, and on-site roles, with a the single disclosed salary of $207,500. The postings highlight strong demand for Python and cloud‑native skills.
 
 ## Insights
 
 | Insight | Confidence | Postings behind it |
 | --- | --- | --- |
-| 94 relevant postings from 50 employers in the search window | high | 94 |
-| 15 of 94 dated postings (16%) went up in the last 14 days | high | 94 |
-| Median annual pay is $166,400 with the middle 50% between $144,375 to $199,825; 14 of 94 postings (15%) disclose pay | medium | 14 |
-| TypeScript is the most requested skill, named in 47 of 94 postings (50%) | high | 47 |
-| 40 of 94 postings (43%) carry senior or lead titles, above the level the request asked for (mid-level); advertising a mid-level title, or filtering the senior roles out, is what matches this brief | high | 40 |
+| 5 relevant postings from 5 employers in the search window | low | 5 |
+| 2 of 5 dated postings (40%) went up in the last 14 days | low | 5 |
+| Only 1 of 5 postings disclose pay ($207,500 per year); too few for a range. Only one posting disclosed salary, so pay data is limited. | low | 1 |
+| Python is the most requested skill, named in 5 of 5 postings (100%). Python is universally required, while AWS, Kubernetes, Go, and Java are common. | low | 5 |
+| 2 of 5 postings (40%) carry senior or lead titles, above the level the request asked for (mid); advertising a mid-level title, or filtering the senior roles out, is what matches this brief. Roles span from intern to principal, suggesting flexibility in seniority expectations. | low | 2 |
 
 ## Recommendation
 
-- **Title to advertise:** Software Engineer
-- **Salary band:** $144,375 to $199,825 per year
-- **Skills to lead the job description with:** TypeScript, AWS, Python, JavaScript
+- **Title to advertise:** Mid-level Software Engineer
+- **Salary band:** Only 1 posting disclosed pay ($207,500 per year); treat it as a single data point
+- **Skills to lead the job description with:** Python, AWS, Kubernetes, Go, Java
 
 ## Hiring outlook
 
-**Hard to fill.** 94 postings from 50 employers, with 43% senior titles.
+**Insufficient evidence.** Too few relevant postings to assess hiring difficulty.
 
 ## Numbers behind the brief
 
-- Postings analysed: 94
-- Posting dates: 2026-07-09 to 2026-12-12
-- Top employers: Weekday AI (16), Bask Health (14), Pavago (3), Sapsol Technologies Inc (3), OmniOn Power Inc. (2)
-- Pay disclosed in 14 postings (15% of 94)
-- Most requested skills: TypeScript 50%, AWS 50%, Python 47%, JavaScript 37%, Git 35%, Go 31%, SQL 29%, React 29%
+- Postings analysed: 5
+- Posting dates: 2026-11-09 to 2026-12-09
+- Top employers: Actionstep (1), Invicti Security (1), Jiffy (1), PIMCO (1), BlueFlag LLP (1)
+- Pay disclosed in 1 postings (20% of 5)
+- Most requested skills: Python 100%, AWS 60%, Kubernetes 60%, Go 60%, Java 60%, Azure 40%, Git 40%, JavaScript 40%
 
 ## Run notes
 
-- Intake: 'engineer' does not say which discipline and 'texas' is a region, not a city.
+- Intake: The role or geographic scope needs clarification.
 - Asked 2 clarifying question(s) and resumed with answers.
-- Plan: 1 title variant(s), 45-day window.
-- Fetch: 1 tool call(s), 16 postings returned, 16 kept after removing 0 duplicate(s): Overlapping searches can return the same URL; similar company, title and city also count as a match.
-- Screening: 8 of 16 kept (title relevance dropped 2, other locations 0, older than 45 days 6).
-- Broadened the search (attempt 1 of 2) after 8 relevant postings, below the minimum of 12: date window 45 -> 90 days
-- Fetch: 1 tool call(s), 16 postings returned, 16 kept after removing 0 duplicate(s): Overlapping searches can return the same URL; similar company, title and city also count as a match.
-- Screening: 8 of 16 kept (title relevance dropped 2, other locations 0, older than 90 days 6).
-- Broadened the search (attempt 2 of 2) after 8 relevant postings, below the minimum of 12: location Austin, Texas -> Texas; date window 90 -> 180 days
-- Fetch: 1 tool call(s), 120 postings returned, 117 kept after removing 3 duplicate(s): Overlapping searches can return the same URL; similar company, title and city also count as a match.
-- Screening: 94 of 117 kept (title relevance dropped 5, other locations 8, older than 180 days 10).
-- Analysed 94 postings after dropping 0 outside the requested location.
+- Plan: 4 title variant(s), 45-day window.
+- Fetch: 2 tool call(s), 10 postings returned, 6 kept after removing 4 duplicate(s): Overlapping searches can return the same URL; similar company, title and city also count as a match.
+- Screening: 5 of 6 kept (title relevance dropped 0, other locations 0, older than 45 days 1).
+- Provider problems: Model tool selection failed: RateLimitError
+- Broadened the search (attempt 1 of 2) after 5 relevant postings, below the minimum of 15: date window 45 -> 90 days
+- Fetch: 2 tool call(s), 10 postings returned, 6 kept after removing 4 duplicate(s): Overlapping searches can return the same URL; similar company, title and city also count as a match.
+- Screening: 5 of 6 kept (title relevance dropped 0, other locations 0, older than 90 days 1).
+- Provider problems: Model tool selection failed: RateLimitError
+- Broadened the search (attempt 2 of 2) after 5 relevant postings, below the minimum of 15: date window 90 -> 135 days
+- Fetch: 2 tool call(s), 10 postings returned, 6 kept after removing 4 duplicate(s): Overlapping searches can return the same URL; similar company, title and city also count as a match.
+- Screening: 5 of 6 kept (title relevance dropped 0, other locations 0, older than 135 days 1).
+- Provider problems: Model tool selection failed: RateLimitError
+- Analysed 5 postings after dropping 0 outside the requested location.
 - The request asked for a level and some sampled titles are above it; the brief says what to do about that.
-- Outlook 'Hard to fill' with high confidence, from posting volume and seniority mix.
-- The brief text came from the fallback path; the model was not configured or did not return valid output.
+- Outlook 'Insufficient evidence' with low confidence, from posting volume and seniority mix.
+- Narrative generated by the configured model and validated against the BriefDraft schema.
+- The summary called a single disclosed salary a median; it was reworded.
 - Asked: Which kind of engineer do you mean? For example software, civil or mechanical. Answered: Mid-level Software Engineer, 3 to 5 years
 - Asked: Which city or metro in Texas do you mean? Answered: Austin, Texas
-- The final search covered Texas; the results are not specific to Austin, Texas.
-- 94 postings analysed, 14 with pay disclosed.
+- The final sample was below the target minimum; do not read it as a count of the whole market.
+- 5 postings analysed, 1 with pay disclosed.
 
 ---
 

@@ -75,6 +75,16 @@ def intake(state: ScoutState, *, store=None) -> dict:
         result = IntakeResult(request=request, check=rules.check_ambiguity(request))
 
     request = result.request
+    # A plain region in the request needs a scope answer even if the model missed it.
+    raw_request = rules.parse_request(state["request_raw"])
+    if raw_request.location.casefold() in rules.WIDE_LOCATIONS:
+        questions = [q for q in result.check.questions
+                     if not any(word in q.lower() for word in ("city", "location", "metro", "state", "geograph"))]
+        if not any(any(word in q.lower() for word in ("type", "kind", "discipline")) for q in questions):
+            questions = [q for q in rules.check_ambiguity(raw_request).questions if "kind" in q.lower()] + questions
+        questions = [q for q in questions if "seniority" not in q.lower()][:2]
+        questions.append(f"Which city or metro in {raw_request.location} do you mean?")
+        result.check = AmbiguityCheck(is_ambiguous=True, reason="The role or geographic scope needs clarification.", questions=questions)
     notes = []
     if preferences.get("currency") and not request.currency:
         request.currency = preferences["currency"]
@@ -114,10 +124,15 @@ def clarify(state: ScoutState) -> dict:
     pairs = _coerce_answers(questions, answers)
     request = HiringRequest.model_validate(state["request"])
     merged, assumptions = _merge_answers(request, pairs)
+    explicit_place = next((p.answer.strip() for p in pairs if "," in p.answer and
+                           any(word in p.question.lower() for word in ("city", "location", "metro"))), None)
+    if explicit_place:
+        merged.location = explicit_place
     return {
         "answers": [p.model_dump() for p in pairs],
         "request": merged.model_dump(),
         "assumptions": assumptions,
+        "location_locked": bool(explicit_place),
         "run_notes": [
             f"Asked {len(pairs)} clarifying question(s) and resumed with answers."
             if pairs else "Clarifying pause was resumed with no answers."
@@ -184,6 +199,8 @@ def plan(state: ScoutState) -> dict:
         )
     except StructuredOutputError:
         search_plan = rules.make_plan(request)
+    if state.get("location_locked"):
+        search_plan.location = request.location
     return {
         "plan": search_plan.model_dump(),
         "run_notes": [f"Plan: {len(search_plan.title_variants)} title variant(s), {search_plan.date_window_days}-day window."],
@@ -250,7 +267,10 @@ def fetch(state: ScoutState, cfg: Settings | None = None) -> dict:
             if tool_calls_made >= cfg.max_tool_rounds:
                 break
             try:
-                output = search_tool.invoke(call["args"])
+                args = dict(call["args"])
+                if state.get("location_locked"):
+                    args["location"] = search_plan.location
+                output = search_tool.invoke(args)
             except Exception as exc:  # the tool itself should not raise, but never let a node die
                 output = f'{{"error": "{type(exc).__name__}"}}'
             messages.append(ToolMessage(content=str(output), tool_call_id=call["id"]))
@@ -272,7 +292,14 @@ def fetch(state: ScoutState, cfg: Settings | None = None) -> dict:
     # The count the routing edge sees has to be the count the brief will use, so
     # relevance, location and date screening happens here rather than later.
     relevant, irrelevant = filter_by_relevance(postings, request.role, search_plan.title_variants)
-    in_place, elsewhere = filter_by_location(relevant, search_plan.location)
+    filter_location = search_plan.location.split(",", 1)[0] if state.get("location_locked") else search_plan.location
+    if state.get("location_locked"):
+        from .normalize import city_variants
+        cities = city_variants(filter_location)
+        in_place = [p for p in relevant if (p.city or "").strip().lower() in cities]
+        elsewhere = len(relevant) - len(in_place)
+    else:
+        in_place, elsewhere = filter_by_location(relevant, filter_location)
     in_window, stale = filter_by_window(in_place, search_plan.date_window_days)
     screened = in_window
     notes = [
@@ -321,6 +348,8 @@ def broaden(state: ScoutState, cfg: Settings | None = None) -> dict:
     attempt = int(state.get("broaden_rounds", 0)) + 1
     found = len(state.get("postings", []))
     try:
+        if state.get("location_locked"):
+            raise StructuredOutputError("The clarified city is fixed")
         widened: SearchPlan = structured(
             SearchPlan,
             [
@@ -340,6 +369,9 @@ def broaden(state: ScoutState, cfg: Settings | None = None) -> dict:
         widened = _widen_plan(search_plan, attempt)
     if not _is_wider(search_plan, widened):
         widened = _widen_plan(search_plan, attempt)
+    if state.get("location_locked"):
+        days = min(365, search_plan.date_window_days + 45)
+        widened = search_plan.model_copy(update={"date_window_days": days, "rationale": "Kept the clarified city and extended the date window."})
     before = {
         "titles": search_plan.title_variants,
         "location": search_plan.location,
@@ -576,6 +608,9 @@ def build_brief(state: ScoutState) -> dict:
         draft = rules.brief_draft(stats, insights, outlook, request.model_copy(update={"location": plan.get("location", request.location)}))
         notes.append("The brief text came from the fallback path; the model was not configured or did not return valid output.")
 
+    else:
+        notes.append("Narrative generated by the configured model and validated against the BriefDraft schema.")
+
     allowed_skills = [s.skill for s in stats.top_skills]
     chosen = [skill for skill in draft.top_skills if skill in allowed_skills][:5]
     if not chosen:
@@ -584,7 +619,7 @@ def build_brief(state: ScoutState) -> dict:
 
     for insight in insights:
         note = (draft.insight_notes or {}).get(insight.key)
-        if not note:
+        if not note or (stats.n_postings < 6 and insight.key in {"demand", "recency"}):
             continue
         if any(char.isdigit() for char in note):
             # The statistics own every number. A note that repeats or invents one
@@ -631,12 +666,13 @@ def build_brief(state: ScoutState) -> dict:
         summary=summary,
         insights=insights,
         recommendations=Recommendation(
-            title=draft.recommended_title,
+            title=f"Mid-level {request.role.removeprefix('Mid-level ')}" if (request.seniority or "").lower().startswith("mid") else draft.recommended_title,
             salary_band=salary_band_text(stats, request.currency or ""),
             top_skills=chosen,
         ),
         outlook=outlook,
-        outlook_reason=draft.outlook_reason.strip() if stats.n_postings else "No relevant evidence; the required label is a placeholder, not a hiring assessment.",
+        outlook_reason=("Too few relevant postings to assess hiring difficulty." if outlook == "Insufficient evidence"
+                        else draft.outlook_reason.strip()),
         run_notes=run_notes,
         stats=stats,
     )

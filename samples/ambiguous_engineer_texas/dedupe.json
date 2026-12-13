@@ -1,42 +1,54 @@
 {
-  "returned": 120,
-  "kept": 117,
-  "removed": 3,
+  "returned": 10,
+  "kept": 6,
+  "removed": 4,
   "examples": [
     {
-      "key": "raydar|senior-software-engineer|",
+      "key": "actionstep|ai-native-software-engineer-ai-labs|austin",
       "reason": "same url",
       "dropped": {
-        "title": "Senior Software Engineer",
-        "company": "Raydar",
-        "city": null,
+        "title": "AI Native Software Engineer, AI Labs",
+        "company": "Actionstep",
+        "city": "Austin",
         "provider": "workable",
-        "provider_id": "826c1b8f-e247-4eac-ac1f-719c33c6c375",
-        "has_salary": true
-      }
-    },
-    {
-      "key": "raydar|senior-software-engineer|",
-      "reason": "first copy kept",
-      "dropped": {
-        "title": "Senior Software Engineer",
-        "company": "Raydar",
-        "city": null,
-        "provider": "workable",
-        "provider_id": "5d4148b1-4b0f-4611-95a9-c5cca66b7c4f",
-        "has_salary": true
-      }
-    },
-    {
-      "key": "raydar|senior-software-engineer|",
-      "reason": "first copy kept",
-      "dropped": {
-        "title": "Senior Software Engineer",
-        "company": "Raydar",
-        "city": null,
-        "provider": "workable",
-        "provider_id": "c4c35fd8-1d3c-4a07-809c-174014713b13",
+        "provider_id": "110811b4-da77-471f-9b0c-bcb7fc3b83c5",
         "has_salary": false
+      }
+    },
+    {
+      "key": "invicti-security|senior-software-engineer-agentic-ai|austin",
+      "reason": "same url",
+      "dropped": {
+        "title": "Senior Software Engineer, Agentic AI",
+        "company": "Invicti Security",
+        "city": "Austin",
+        "provider": "workable",
+        "provider_id": "866f88ca-fb9c-4acb-8857-6d4273289467",
+        "has_salary": false
+      }
+    },
+    {
+      "key": "jiffy|agentic-first-software-engineer-relocate-to-miami|austin",
+      "reason": "same url",
+      "dropped": {
+        "title": "Agentic-First Software Engineer (Relocate to Miami)",
+        "company": "Jiffy",
+        "city": "Austin",
+        "provider": "workable",
+        "provider_id": "b374dfa6-e721-454c-ac96-227cc80149a9",
+        "has_salary": true
+      }
+    },
+    {
+      "key": "fuku|software-engineer-member-of-technical-staff|austin",
+      "reason": "same url",
+      "dropped": {
+        "title": "Software Engineer / Member of Technical Staff",
+        "company": "Fuku",
+        "city": "Austin",
+        "provider": "workable",
+        "provider_id": "7477c31d-643a-493e-a289-bc3ee9aaeeae",
+        "has_salary": true
       }
     }
   ]
