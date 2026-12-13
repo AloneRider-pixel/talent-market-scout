@@ -110,7 +110,8 @@ The statistics are the only source of numbers. Rules:
 - Never state a number that is not in the statistics. Do not estimate, round from
   memory, or add a range the statistics do not contain.
 - summary: 2 to 3 sentences on the market for this role and location. Use at least
-  one number from the statistics.
+  one number from the statistics. If you mention the time span, use the exact date
+  range from the statistics, never a phrase like "over the past month".
 - insight_notes: one short sentence per key you are given, interpreting that metric.
   Do not repeat the number, explain what it means for someone hiring.
 - recommended_title: one title to advertise, close to what employers actually post.

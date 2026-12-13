@@ -52,7 +52,7 @@ def _postings(n: int, title="Data Analyst", city="Bengaluru"):
     return [
         Posting(
             provider="fake", provider_id=str(i), title=title, company=f"Co{i}", city=city,
-            location_raw=city, posted_at="2026-12-01T00:00:00Z", salary=parse_salary("12-18 LPA") if i % 3 == 0 else None,
+            location_raw=city, country="India", posted_at=None, salary=parse_salary("12-18 LPA") if i % 3 == 0 else None,
         )
         for i in range(n)
     ]
@@ -120,6 +120,11 @@ def test_widening_stops_at_two_attempts(patched, monkeypatch):
     graph = build_graph()
     result = graph.invoke(initial_state("Data Analyst in Bangalore"), {"configurable": {"thread_id": "t3"}})
     assert result["broaden_rounds"] == 2
+    log = result["broaden_log"]
+    assert len(log) == 2, "two widening attempts are recorded, not just counted"
+    assert log[0]["to"] != log[0]["from"]
+    assert log[1]["to"]["location"] != log[0]["to"]["location"], "the second attempt drops the city"
+    assert len(result["brief"]["search"]["broaden_log"]) == 2
     assert result["brief"]["stats"]["n_postings"] == 1
 
 

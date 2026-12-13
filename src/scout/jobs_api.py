@@ -272,12 +272,21 @@ def build_search_tool(collector: list[Posting], provider_names: tuple[str, ...] 
             limit: Maximum postings to return for this query (5 to 200).
         """
         limit = max(5, min(int(limit), 200))
-        postings, log, errors = search(role, location, limit, provider_names)
+        # A model sometimes joins the plan's titles with OR. The board does not
+        # understand OR, so run one search per title instead of one bad search.
+        titles = [t.strip() for t in role.replace(" OR ", " or ").split(" or ") if t.strip()][:4] or [role]
+        postings, log, errors = [], [], []
+        for title in titles:
+            found, rows, problems = search(title, location, limit, provider_names)
+            postings.extend(found)
+            log.extend(rows)
+            errors.extend(problems)
         collector.extend(postings)
         summary = {
             "returned": len(postings),
             "providers": log,
             "errors": errors,
+            "queries": [row.get("query") for row in log],
             "sample": [
                 {
                     "title": p.title,

@@ -1,44 +1,48 @@
 # Talent market brief: Data Analyst in Bangalore, India
 
-In Bangalore, 14 Data Analyst postings were analyzed, with half of them senior‑level. Salary information is scarce, with only one disclosed figure of ₹1,700,000 per year. Employers favor Python, ETL and SQL, and offer a mix of on‑site, remote and hybrid work.
+13 relevant postings for data analyst in Bangalore, India, dated between 2026-09-16 and 2026-12-13. No posting disclosed pay, so no salary range is claimed. SQL is the most requested skill, named in 10 of 13 postings.
 
 ## Insights
 
 | Insight | Confidence | Postings behind it |
 | --- | --- | --- |
-| 14 relevant postings from 11 employers in the search window. Demand appears modest, with a notable portion of senior‑level openings. | medium | 14 |
-| 8 of 14 dated postings (57%) went up in the last 14 days. Postings are recent, all within the past six weeks. | medium | 14 |
-| Only 1 of 14 postings disclose pay (INR 17.0L per year); too few for a range. Only one posting disclosed salary, so pay data is limited. | low | 1 |
-| Python is the most requested skill, named in 11 of 14 postings (79%). Employers consistently seek Python, ETL, and SQL expertise. | medium | 11 |
+| 13 relevant postings from 11 employers in the search window | medium | 13 |
+| 6 of 13 dated postings (46%) went up in the last 14 days | medium | 13 |
+| None of the postings disclose pay, so no salary range is claimed | low | 0 |
+| SQL is the most requested skill, named in 10 of 13 postings (77%) | medium | 10 |
 
 ## Recommendation
 
-- **Title to advertise:** Senior Data Analyst
-- **Salary band:** Only 1 posting disclosed pay (INR 17.0L per year); treat it as a single data point
-- **Skills to lead the job description with:** Python, ETL, SQL, AWS
+- **Title to advertise:** Data Analyst
+- **Salary band:** No salary band available: no postings disclosed pay
+- **Skills to lead the job description with:** SQL, ETL, Data Visualisation, Python
 
 ## Hiring outlook
 
-**Competitive.** With 14 recent postings and half of them senior‑level, the market is competitive.
+**Competitive.** 13 postings from 11 employers, with 46% senior titles.
 
 ## Numbers behind the brief
 
-- Postings analysed: 14
-- Dropped for being outside the requested location: 22
-- Posting dates: 2026-10-28 to 2026-12-11
-- Top employers: Weekday AI (3), Euromonitor (2), Apna (1), Fuku (1), Proximity Works (1)
-- Pay disclosed in 1 postings (7% of 14)
-- Most requested skills: Python 79%, ETL 79%, SQL 71%, AWS 36%, Spark 36%, Power BI 29%, Airflow 29%, Git 29%
+- Postings analysed: 13
+- Posting dates: 2026-09-16 to 2026-12-13
+- Top employers: Weekday AI (2), Apna (2), Euromonitor (1), Caxton Associates (1), Smartstream Limited (1)
+- Pay: no posting disclosed a salary
+- Most requested skills: SQL 77%, ETL 54%, Data Visualisation 46%, Python 38%, Data Warehousing 38%, Excel 31%, Tableau 31%, AWS 31%
 
 ## Run notes
 
-- Intake: The role and location are specific and no ambiguity remains.
-- Plan: 4 title variant(s), 45-day window.
-- Fetch: 4 tool call(s), 40 raw postings, 36 after removing 4 duplicate(s).
-- Analysed 14 postings after dropping 22 outside the requested location.
+- Intake: The title and the location are specific enough to search.
+- Plan: 2 title variant(s), 45-day window.
+- Fetch: 2 tool call(s), 25 postings returned, 21 kept after removing 4 duplicate(s): Overlapping searches can return the same URL; similar company, title and city also count as a match.
+- Screening: 6 of 21 kept (title relevance dropped 6, other locations 0, older than 45 days 9).
+- Broadened the search (attempt 1 of 2) after 6 relevant postings, below the minimum of 12: date window 45 -> 90 days
+- Fetch: 2 tool call(s), 25 postings returned, 21 kept after removing 4 duplicate(s): Overlapping searches can return the same URL; similar company, title and city also count as a match.
+- Screening: 13 of 21 kept (title relevance dropped 6, other locations 0, older than 90 days 2).
+- Analysed 13 postings after dropping 0 outside the requested location.
 - Outlook 'Competitive' with medium confidence, from posting volume and seniority mix.
+- The brief text came from the fallback path; the model was not configured or did not return valid output.
 - No clarifying questions were needed.
-- 14 postings analysed, 1 with pay disclosed.
+- 13 postings analysed, 0 with pay disclosed.
 
 ---
 

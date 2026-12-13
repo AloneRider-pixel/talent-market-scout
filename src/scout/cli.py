@@ -90,6 +90,10 @@ def save_run(result: dict, pauses: list[dict], request: str, directory: Path) ->
         json.dumps({"pauses": [p["pause"].get("type") for p in pauses], "qa": questions}, indent=2, ensure_ascii=False),
         encoding="utf-8",
     )
+    search = brief.get("search") or {}
+    (directory / "dedupe.json").write_text(
+        json.dumps(search.get("dedupe", {}), indent=2, ensure_ascii=False), encoding="utf-8"
+    )
     (directory / "transcript.md").write_text(_transcript(result, pauses, request), encoding="utf-8")
 
 
@@ -118,7 +122,41 @@ def _transcript(result: dict, pauses: list[dict], request: str) -> str:
     for note in brief.get("run_notes", []):
         lines.append(f"- {note}")
     lines.append("")
-    queries = (brief.get("search") or {}).get("queries", [])
+    search = brief.get("search") or {}
+    dedupe = search.get("dedupe") or {}
+    if dedupe:
+        lines += [
+            "## Duplicates removed",
+            "",
+            f"{dedupe.get('returned')} postings came back from the API, {dedupe.get('kept')} were kept, "
+            f"{dedupe.get('removed')} duplicates were removed.",
+            "",
+        ]
+        examples = dedupe.get("examples") or []
+        if examples:
+            lines += ["| dropped title | company | city | provider | why |", "| --- | --- | --- | --- | --- |"]
+            for row in examples[:5]:
+                dropped = row.get("dropped") or {}
+                lines.append(
+                    f"| {dropped.get('title','')} | {dropped.get('company','')} | {dropped.get('city') or ''} "
+                    f"| {dropped.get('provider','')} | {row.get('reason','')} |"
+                )
+            lines.append("")
+    broaden_log = search.get("broaden_log") or []
+    lines += ["## Widening", ""]
+    if not broaden_log:
+        lines += ["The first search returned enough postings, so the search was not widened.", ""]
+    else:
+        for entry in broaden_log:
+            lines.append(
+                f"- Attempt {entry.get('attempt')}: {entry.get('postings_before')} relevant postings, below the "
+                f"minimum of {entry.get('minimum')}. " + "; ".join(entry.get("changes", [])) + "."
+            )
+        lines.append("")
+        lines.append(f"Widening stopped after {len(broaden_log)} attempt(s); the limit is two.")
+        lines.append("")
+
+    queries = search.get("queries", [])
     if queries:
         lines += ["## Tool calls", "", "| provider | query | location | returned |", "| --- | --- | --- | --- |"]
         for row in queries:

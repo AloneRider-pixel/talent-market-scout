@@ -1,0 +1,43 @@
+{
+  "returned": 120,
+  "kept": 117,
+  "removed": 3,
+  "examples": [
+    {
+      "key": "amerisave|senior-software-engineer|",
+      "reason": "same url",
+      "dropped": {
+        "title": "Senior Software Engineer",
+        "company": "AmeriSave",
+        "city": null,
+        "provider": "workable",
+        "provider_id": "adc22065-446d-4e82-8439-6c187f2ba33a",
+        "has_salary": true
+      }
+    },
+    {
+      "key": "raydar|senior-software-engineer|",
+      "reason": "first copy kept",
+      "dropped": {
+        "title": "Senior Software Engineer",
+        "company": "Raydar",
+        "city": null,
+        "provider": "workable",
+        "provider_id": "5d4148b1-4b0f-4611-95a9-c5cca66b7c4f",
+        "has_salary": true
+      }
+    },
+    {
+      "key": "raydar|senior-software-engineer|",
+      "reason": "first copy kept",
+      "dropped": {
+        "title": "Senior Software Engineer",
+        "company": "Raydar",
+        "city": null,
+        "provider": "workable",
+        "provider_id": "c4c35fd8-1d3c-4a07-809c-174014713b13",
+        "has_salary": false
+      }
+    }
+  ]
+}

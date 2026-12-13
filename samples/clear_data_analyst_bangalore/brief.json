@@ -11,186 +11,271 @@
     "plan": {
       "title_variants": [
         "Data Analyst",
-        "Business Intelligence Analyst",
-        "Data Visualization Specialist",
-        "Data Engineer"
+        "Senior Data Analyst"
       ],
       "location": "Bangalore, India",
-      "date_window_days": 45,
-      "target_postings": 50,
+      "date_window_days": 90,
+      "target_postings": 60,
       "min_postings": 12,
-      "rationale": "These titles capture core analytical roles and closely related positions that appear in Bangalore’s tech market. A 45‑day window provides enough recent postings to assess demand while keeping the data current."
+      "rationale": "Widened the date window and added a broader title."
     },
     "queries": [
       {
         "provider": "workable",
         "query": "Data Analyst",
         "location": "Bangalore, India",
-        "returned": 16
+        "returned": 17
       },
       {
         "provider": "workable",
-        "query": "Business Intelligence Analyst",
+        "query": "Senior Data Analyst",
         "location": "Bangalore, India",
-        "returned": 3
+        "returned": 8
       },
       {
         "provider": "workable",
-        "query": "Data Visualization Specialist",
+        "query": "Data Analyst",
         "location": "Bangalore, India",
-        "returned": 1
+        "returned": 17
       },
       {
         "provider": "workable",
-        "query": "Data Engineer",
+        "query": "Senior Data Analyst",
         "location": "Bangalore, India",
-        "returned": 20
+        "returned": 8
       }
     ],
-    "postings_fetched": 14,
-    "broaden_rounds": 0,
+    "postings_fetched": 13,
+    "dedupe": {
+      "returned": 25,
+      "kept": 21,
+      "removed": 4,
+      "examples": [
+        {
+          "key": "euromonitor|senior-data-analyst-ingredients-6-months-fixed-contract|bengaluru",
+          "reason": "same url",
+          "dropped": {
+            "title": "Senior Data Analyst, Ingredients (6 Months Fixed Contract)",
+            "company": "Euromonitor",
+            "city": "Bengaluru",
+            "provider": "workable",
+            "provider_id": "ec3b0e1d-c3ab-4f9f-ade6-2df8a76b1443",
+            "has_salary": false
+          }
+        },
+        {
+          "key": "caxton-associates|senior-analyst-market-data-and-vendor-management|bengaluru",
+          "reason": "same url",
+          "dropped": {
+            "title": "Senior Analyst - Market Data and Vendor Management",
+            "company": "Caxton Associates",
+            "city": "Bengaluru",
+            "provider": "workable",
+            "provider_id": "7e31f7df-42a9-41cd-bd64-f4ff7ceb02b8",
+            "has_salary": false
+          }
+        },
+        {
+          "key": "two95-international-inc|statistician-data-analyst|bengaluru",
+          "reason": "same url",
+          "dropped": {
+            "title": "Statistician/Data Analyst",
+            "company": "Two95 International Inc.",
+            "city": "Bengaluru",
+            "provider": "workable",
+            "provider_id": "d279d9e5-7efa-4f36-b40b-e5db110ecb86",
+            "has_salary": false
+          }
+        },
+        {
+          "key": "ccaventus-asset-management|asset-management-vp-avp|bengaluru",
+          "reason": "same url",
+          "dropped": {
+            "title": "Asset Management - VP/AVP",
+            "company": "CCaventus Asset Management",
+            "city": "Bengaluru",
+            "provider": "workable",
+            "provider_id": "3b42487a-f99e-45fe-bab6-e3485ba47f16",
+            "has_salary": false
+          }
+        }
+      ]
+    },
+    "broaden_rounds": 1,
+    "broaden_log": [
+      {
+        "attempt": 1,
+        "postings_before": 6,
+        "minimum": 12,
+        "from": {
+          "titles": [
+            "Data Analyst",
+            "Senior Data Analyst"
+          ],
+          "location": "Bangalore, India",
+          "date_window_days": 45
+        },
+        "to": {
+          "titles": [
+            "Data Analyst",
+            "Senior Data Analyst"
+          ],
+          "location": "Bangalore, India",
+          "date_window_days": 90
+        },
+        "changes": [
+          "date window 45 -> 90 days"
+        ],
+        "model_reason": "Widened the date window and added a broader title."
+      }
+    ],
     "provider_errors": []
   },
-  "summary": "In Bangalore, 14 Data Analyst postings were analyzed, with half of them senior‑level. Salary information is scarce, with only one disclosed figure of ₹1,700,000 per year. Employers favor Python, ETL and SQL, and offer a mix of on‑site, remote and hybrid work.",
+  "summary": "13 relevant postings for data analyst in Bangalore, India, dated between 2026-09-16 and 2026-12-13. No posting disclosed pay, so no salary range is claimed. SQL is the most requested skill, named in 10 of 13 postings.",
   "insights": [
     {
       "key": "demand",
-      "statement": "14 relevant postings from 11 employers in the search window. Demand appears modest, with a notable portion of senior‑level openings.",
-      "evidence_n": 14,
+      "statement": "13 relevant postings from 11 employers in the search window",
+      "evidence_n": 13,
       "confidence": "medium"
     },
     {
       "key": "recency",
-      "statement": "8 of 14 dated postings (57%) went up in the last 14 days. Postings are recent, all within the past six weeks.",
-      "evidence_n": 14,
+      "statement": "6 of 13 dated postings (46%) went up in the last 14 days",
+      "evidence_n": 13,
       "confidence": "medium"
     },
     {
       "key": "pay",
-      "statement": "Only 1 of 14 postings disclose pay (INR 17.0L per year); too few for a range. Only one posting disclosed salary, so pay data is limited.",
-      "evidence_n": 1,
+      "statement": "None of the postings disclose pay, so no salary range is claimed",
+      "evidence_n": 0,
       "confidence": "low"
     },
     {
       "key": "skills",
-      "statement": "Python is the most requested skill, named in 11 of 14 postings (79%). Employers consistently seek Python, ETL, and SQL expertise.",
-      "evidence_n": 11,
+      "statement": "SQL is the most requested skill, named in 10 of 13 postings (77%)",
+      "evidence_n": 10,
       "confidence": "medium"
     }
   ],
   "recommendations": {
-    "title": "Senior Data Analyst",
-    "salary_band": "Only 1 posting disclosed pay (INR 17.0L per year); treat it as a single data point",
+    "title": "Data Analyst",
+    "salary_band": "No salary band available: no postings disclosed pay",
     "top_skills": [
-      "Python",
-      "ETL",
       "SQL",
-      "AWS"
+      "ETL",
+      "Data Visualisation",
+      "Python"
     ]
   },
   "outlook": "Competitive",
-  "outlook_reason": "With 14 recent postings and half of them senior‑level, the market is competitive.",
+  "outlook_reason": "13 postings from 11 employers, with 46% senior titles.",
   "run_notes": [
-    "Intake: The role and location are specific and no ambiguity remains.",
-    "Plan: 4 title variant(s), 45-day window.",
-    "Fetch: 4 tool call(s), 40 raw postings, 36 after removing 4 duplicate(s).",
-    "Analysed 14 postings after dropping 22 outside the requested location.",
+    "Intake: The title and the location are specific enough to search.",
+    "Plan: 2 title variant(s), 45-day window.",
+    "Fetch: 2 tool call(s), 25 postings returned, 21 kept after removing 4 duplicate(s): Overlapping searches can return the same URL; similar company, title and city also count as a match.",
+    "Screening: 6 of 21 kept (title relevance dropped 6, other locations 0, older than 45 days 9).",
+    "Broadened the search (attempt 1 of 2) after 6 relevant postings, below the minimum of 12: date window 45 -> 90 days",
+    "Fetch: 2 tool call(s), 25 postings returned, 21 kept after removing 4 duplicate(s): Overlapping searches can return the same URL; similar company, title and city also count as a match.",
+    "Screening: 13 of 21 kept (title relevance dropped 6, other locations 0, older than 90 days 2).",
+    "Analysed 13 postings after dropping 0 outside the requested location.",
     "Outlook 'Competitive' with medium confidence, from posting volume and seniority mix.",
+    "The brief text came from the fallback path; the model was not configured or did not return valid output.",
     "No clarifying questions were needed.",
-    "14 postings analysed, 1 with pay disclosed."
+    "13 postings analysed, 0 with pay disclosed."
   ],
   "stats": {
-    "n_postings": 14,
-    "n_after_location_filter": 22,
-    "date_oldest": "2026-10-28",
-    "date_newest": "2026-12-11",
+    "n_postings": 13,
+    "n_after_location_filter": 0,
+    "date_oldest": "2026-09-16",
+    "date_newest": "2026-12-13",
     "n_employers": 11,
     "top_employers": [
       [
         "Weekday AI",
-        3
-      ],
-      [
-        "Euromonitor",
         2
       ],
       [
         "Apna",
+        2
+      ],
+      [
+        "Euromonitor",
         1
       ],
       [
-        "Fuku",
+        "Caxton Associates",
         1
       ],
       [
-        "Proximity Works",
+        "Smartstream Limited",
         1
       ],
       [
-        "Kaufman Rossin",
+        "Lokal App",
         1
       ]
     ],
     "workplace_mix": {
-      "remote": 4,
-      "on_site": 7,
-      "hybrid": 3
+      "remote": 1,
+      "on_site": 8,
+      "hybrid": 4
     },
     "salary": {
-      "currency": "INR",
+      "currency": "unknown",
       "period": "year",
-      "disclosed": 1,
-      "share_disclosed": 0.071,
-      "median": 1700000.0,
-      "p25": 1700000.0,
-      "p75": 1700000.0,
+      "disclosed": 0,
+      "share_disclosed": 0.0,
+      "median": null,
+      "p25": null,
+      "p75": null,
       "excluded_other_currency": 0
     },
     "top_skills": [
       {
-        "skill": "Python",
-        "postings": 11,
-        "share": 0.786
+        "skill": "SQL",
+        "postings": 10,
+        "share": 0.769
       },
       {
         "skill": "ETL",
-        "postings": 11,
-        "share": 0.786
+        "postings": 7,
+        "share": 0.538
       },
       {
-        "skill": "SQL",
-        "postings": 10,
-        "share": 0.714
+        "skill": "Data Visualisation",
+        "postings": 6,
+        "share": 0.462
+      },
+      {
+        "skill": "Python",
+        "postings": 5,
+        "share": 0.385
+      },
+      {
+        "skill": "Data Warehousing",
+        "postings": 5,
+        "share": 0.385
+      },
+      {
+        "skill": "Excel",
+        "postings": 4,
+        "share": 0.308
+      },
+      {
+        "skill": "Tableau",
+        "postings": 4,
+        "share": 0.308
       },
       {
         "skill": "AWS",
-        "postings": 5,
-        "share": 0.357
-      },
-      {
-        "skill": "Spark",
-        "postings": 5,
-        "share": 0.357
-      },
-      {
-        "skill": "Power BI",
         "postings": 4,
-        "share": 0.286
-      },
-      {
-        "skill": "Airflow",
-        "postings": 4,
-        "share": 0.286
-      },
-      {
-        "skill": "Git",
-        "postings": 4,
-        "share": 0.286
+        "share": 0.308
       }
     ],
     "seniority_hits": {
-      "senior_titles": 7.0,
-      "share": 0.5
+      "senior_titles": 6.0,
+      "share": 0.462
     }
   }
 }

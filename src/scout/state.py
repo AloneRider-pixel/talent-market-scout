@@ -30,7 +30,11 @@ class ScoutState(TypedDict, total=False):
 
     # --- gathering ---------------------------------------------------------
     postings: list[dict]        # written by fetch (deduped, normalised)
-    queries: list[dict]         # written by fetch: one row per tool call
+    postings_deduped: int       # count before screening
+    postings_raw: int           # written by fetch: count before dedupe
+    duplicates: list[dict]      # written by fetch: one record per dropped duplicate
+    queries: Annotated[list[dict], operator.add]      # appended by every fetch, one row per tool call
+    broaden_log: Annotated[list[dict], operator.add]  # appended by every broaden attempt
     provider_errors: list[str]  # written by fetch
 
     # --- analysis ----------------------------------------------------------
@@ -53,8 +57,11 @@ def initial_state(request: str, user_id: str = "default-user") -> ScoutState:
         "assumptions": [],
         "broaden_rounds": 0,
         "postings": [],
+        "postings_raw": 0,
+        "duplicates": [],
         "queries": [],
         "provider_errors": [],
+        "broaden_log": [],
         "batch_observations": [],
         "run_notes": [],
     }

@@ -1,203 +1,297 @@
 {
   "request": {
-    "role": "Software engineer",
-    "location": "Austin",
-    "seniority": "mid",
-    "remote_ok": true,
+    "role": "Software Engineer",
+    "location": "Austin, Texas",
+    "seniority": "mid-level",
+    "remote_ok": null,
     "currency": null,
-    "notes": "Interested in backend and platform roles."
+    "notes": null
   },
   "search": {
     "plan": {
       "title_variants": [
-        "Backend Software Engineer",
-        "Platform Engineer",
-        "Software Engineer",
-        "Backend Developer"
+        "Software Engineer"
       ],
-      "location": "Austin, Texas, USA",
-      "date_window_days": 45,
-      "target_postings": 60,
-      "min_postings": 15,
-      "rationale": "Mid‑level backend and platform roles are most commonly posted under these titles in Austin. A 45‑day window captures enough recent postings to assess the local market."
+      "location": "Texas",
+      "date_window_days": 180,
+      "target_postings": 120,
+      "min_postings": 12,
+      "rationale": "Dropped the city, kept the country, extended the window to 180 days."
     },
     "queries": [
       {
         "provider": "workable",
-        "query": "Backend Software Engineer",
-        "location": "Austin, Texas, USA",
-        "returned": 10
-      },
-      {
-        "provider": "workable",
-        "query": "Platform Engineer",
-        "location": "Austin, Texas, USA",
-        "returned": 5
-      },
-      {
-        "provider": "workable",
         "query": "Software Engineer",
-        "location": "Austin, Texas, USA",
+        "location": "Austin, Texas",
         "returned": 16
       },
       {
         "provider": "workable",
-        "query": "Backend Developer",
-        "location": "Austin, Texas, USA",
-        "returned": 5
+        "query": "Software Engineer",
+        "location": "Austin, Texas",
+        "returned": 16
+      },
+      {
+        "provider": "workable",
+        "query": "Software Engineer",
+        "location": "Texas",
+        "returned": 120
       }
     ],
-    "postings_fetched": 11,
-    "broaden_rounds": 0,
+    "postings_fetched": 94,
+    "dedupe": {
+      "returned": 120,
+      "kept": 117,
+      "removed": 3,
+      "examples": [
+        {
+          "key": "amerisave|senior-software-engineer|",
+          "reason": "same url",
+          "dropped": {
+            "title": "Senior Software Engineer",
+            "company": "AmeriSave",
+            "city": null,
+            "provider": "workable",
+            "provider_id": "adc22065-446d-4e82-8439-6c187f2ba33a",
+            "has_salary": true
+          }
+        },
+        {
+          "key": "raydar|senior-software-engineer|",
+          "reason": "first copy kept",
+          "dropped": {
+            "title": "Senior Software Engineer",
+            "company": "Raydar",
+            "city": null,
+            "provider": "workable",
+            "provider_id": "5d4148b1-4b0f-4611-95a9-c5cca66b7c4f",
+            "has_salary": true
+          }
+        },
+        {
+          "key": "raydar|senior-software-engineer|",
+          "reason": "first copy kept",
+          "dropped": {
+            "title": "Senior Software Engineer",
+            "company": "Raydar",
+            "city": null,
+            "provider": "workable",
+            "provider_id": "c4c35fd8-1d3c-4a07-809c-174014713b13",
+            "has_salary": false
+          }
+        }
+      ]
+    },
+    "broaden_rounds": 2,
+    "broaden_log": [
+      {
+        "attempt": 1,
+        "postings_before": 8,
+        "minimum": 12,
+        "from": {
+          "titles": [
+            "Software Engineer"
+          ],
+          "location": "Austin, Texas",
+          "date_window_days": 45
+        },
+        "to": {
+          "titles": [
+            "Software Engineer"
+          ],
+          "location": "Austin, Texas",
+          "date_window_days": 90
+        },
+        "changes": [
+          "date window 45 -> 90 days"
+        ],
+        "model_reason": "Widened the date window and added a broader title."
+      },
+      {
+        "attempt": 2,
+        "postings_before": 8,
+        "minimum": 12,
+        "from": {
+          "titles": [
+            "Software Engineer"
+          ],
+          "location": "Austin, Texas",
+          "date_window_days": 90
+        },
+        "to": {
+          "titles": [
+            "Software Engineer"
+          ],
+          "location": "Texas",
+          "date_window_days": 180
+        },
+        "changes": [
+          "location Austin, Texas -> Texas",
+          "date window 90 -> 180 days"
+        ],
+        "model_reason": "Dropped the city, kept the country, extended the window to 180 days."
+      }
+    ],
     "provider_errors": []
   },
-  "summary": "In Austin, 11 software engineering postings were analyzed over the past month, showing a mix of on‑site, hybrid, and remote roles. About 55% of the listings are senior‑level positions, suggesting a competitive environment for experienced engineers. Remote and hybrid work are common, and only one posting disclosed a salary of $207,500 per year.",
+  "summary": "94 relevant postings for software engineer in Texas, dated between 2026-07-09 and 2026-12-12. Pay evidence: $144,375 to $199,825 per year. TypeScript is the most requested skill, named in 47 of 94 postings.",
   "insights": [
     {
       "key": "demand",
-      "statement": "11 relevant postings from 10 employers in the search window",
-      "evidence_n": 11,
-      "confidence": "medium"
+      "statement": "94 relevant postings from 50 employers in the search window",
+      "evidence_n": 94,
+      "confidence": "high"
     },
     {
       "key": "recency",
-      "statement": "5 of 11 dated postings (45%) went up in the last 14 days",
-      "evidence_n": 11,
-      "confidence": "medium"
+      "statement": "15 of 94 dated postings (16%) went up in the last 14 days",
+      "evidence_n": 94,
+      "confidence": "high"
     },
     {
       "key": "pay",
-      "statement": "Only 1 of 11 postings disclose pay ($207,500 per year); too few for a range",
-      "evidence_n": 1,
-      "confidence": "low"
+      "statement": "Median annual pay is $166,400 with the middle 50% between $144,375 to $199,825; 14 of 94 postings (15%) disclose pay",
+      "evidence_n": 14,
+      "confidence": "medium"
     },
     {
       "key": "skills",
-      "statement": "Python is the most requested skill, named in 6 of 11 postings (55%). Employers most frequently require Python, AWS, Git, Go, and SQL.",
-      "evidence_n": 6,
-      "confidence": "medium"
+      "statement": "TypeScript is the most requested skill, named in 47 of 94 postings (50%)",
+      "evidence_n": 47,
+      "confidence": "high"
+    },
+    {
+      "key": "seniority_fit",
+      "statement": "40 of 94 postings (43%) carry senior or lead titles, above the level the request asked for (mid-level); advertising a mid-level title, or filtering the senior roles out, is what matches this brief",
+      "evidence_n": 40,
+      "confidence": "high"
     }
   ],
   "recommendations": {
-    "title": "Software Engineer – Backend (Python/AWS)",
-    "salary_band": "Only 1 posting disclosed pay ($207,500 per year); treat it as a single data point",
+    "title": "Software Engineer",
+    "salary_band": "$144,375 to $199,825 per year",
     "top_skills": [
-      "Python",
+      "TypeScript",
       "AWS",
-      "Git",
-      "Go",
-      "SQL"
+      "Python",
+      "JavaScript"
     ]
   },
-  "outlook": "Competitive",
-  "outlook_reason": "With 11 recent postings and 54.5% senior titles, the market appears competitive for software engineers in Austin.",
+  "outlook": "Hard to fill",
+  "outlook_reason": "94 postings from 50 employers, with 43% senior titles.",
   "run_notes": [
-    "Intake: Both the role \"Engineer\" and the location \"Texas\" are ambiguous and could refer to many disciplines or specific cities.",
-    "Asked 3 clarifying question(s) and resumed with answers.",
-    "Plan: 4 title variant(s), 45-day window.",
-    "Fetch: 4 tool call(s), 36 raw postings, 22 after removing 14 duplicate(s).",
-    "Analysed 11 postings after dropping 11 outside the requested location.",
-    "Outlook 'Competitive' with medium confidence, from posting volume and seniority mix.",
-    "An interpretation for 'demand' was dropped because it restated a number.",
-    "An interpretation for 'recency' was dropped because it restated a number.",
-    "An interpretation for 'pay' was dropped because it restated a number.",
-    "Asked: What type of engineering role are you looking for (e.g., software, civil, mechanical, etc.)? Answered: Software engineering, mainly backend and platform roles.",
-    "Asked: Are you targeting a specific city in Texas or the state overall? Answered: Austin, Texas is the metro I mean, not the whole state.",
-    "Asked: Do you have a preferred seniority level (e.g., junior, mid, senior)? Answered: Mid-level, around 3 to 5 years of experience. On-site or hybrid is fine.",
-    "11 postings analysed, 1 with pay disclosed."
+    "Intake: 'engineer' does not say which discipline and 'texas' is a region, not a city.",
+    "Asked 2 clarifying question(s) and resumed with answers.",
+    "Plan: 1 title variant(s), 45-day window.",
+    "Fetch: 1 tool call(s), 16 postings returned, 16 kept after removing 0 duplicate(s): Overlapping searches can return the same URL; similar company, title and city also count as a match.",
+    "Screening: 8 of 16 kept (title relevance dropped 2, other locations 0, older than 45 days 6).",
+    "Broadened the search (attempt 1 of 2) after 8 relevant postings, below the minimum of 12: date window 45 -> 90 days",
+    "Fetch: 1 tool call(s), 16 postings returned, 16 kept after removing 0 duplicate(s): Overlapping searches can return the same URL; similar company, title and city also count as a match.",
+    "Screening: 8 of 16 kept (title relevance dropped 2, other locations 0, older than 90 days 6).",
+    "Broadened the search (attempt 2 of 2) after 8 relevant postings, below the minimum of 12: location Austin, Texas -> Texas; date window 90 -> 180 days",
+    "Fetch: 1 tool call(s), 120 postings returned, 117 kept after removing 3 duplicate(s): Overlapping searches can return the same URL; similar company, title and city also count as a match.",
+    "Screening: 94 of 117 kept (title relevance dropped 5, other locations 8, older than 180 days 10).",
+    "Analysed 94 postings after dropping 0 outside the requested location.",
+    "The request asked for a level and some sampled titles are above it; the brief says what to do about that.",
+    "Outlook 'Hard to fill' with high confidence, from posting volume and seniority mix.",
+    "The brief text came from the fallback path; the model was not configured or did not return valid output.",
+    "Asked: Which kind of engineer do you mean? For example software, civil or mechanical. Answered: Mid-level Software Engineer, 3 to 5 years",
+    "Asked: Which city or metro in Texas do you mean? Answered: Austin, Texas",
+    "The final search covered Texas; the results are not specific to Austin, Texas.",
+    "94 postings analysed, 14 with pay disclosed."
   ],
   "stats": {
-    "n_postings": 11,
-    "n_after_location_filter": 11,
-    "date_oldest": "2026-11-03",
-    "date_newest": "2026-12-09",
-    "n_employers": 10,
+    "n_postings": 94,
+    "n_after_location_filter": 0,
+    "date_oldest": "2026-07-09",
+    "date_newest": "2026-12-12",
+    "n_employers": 50,
     "top_employers": [
       [
-        "Rockstar",
+        "Weekday AI",
+        16
+      ],
+      [
+        "Bask Health",
+        14
+      ],
+      [
+        "Pavago",
+        3
+      ],
+      [
+        "Sapsol Technologies Inc",
+        3
+      ],
+      [
+        "OmniOn Power Inc.",
         2
       ],
       [
-        "Actionstep",
-        1
-      ],
-      [
-        "Invicti Security",
-        1
-      ],
-      [
-        "Jiffy",
-        1
-      ],
-      [
-        "Senseye",
-        1
-      ],
-      [
-        "BlueFlag LLP",
-        1
+        "JustPark",
+        2
       ]
     ],
     "workplace_mix": {
-      "hybrid": 4,
-      "remote": 2,
-      "on_site": 5
+      "remote": 81,
+      "on_site": 7,
+      "hybrid": 6
     },
     "salary": {
       "currency": "USD",
       "period": "year",
-      "disclosed": 1,
-      "share_disclosed": 0.091,
-      "median": 207500.0,
-      "p25": 207500.0,
-      "p75": 207500.0,
+      "disclosed": 14,
+      "share_disclosed": 0.149,
+      "median": 166400.0,
+      "p25": 144375.0,
+      "p75": 199825.0,
       "excluded_other_currency": 0
     },
     "top_skills": [
       {
-        "skill": "Python",
-        "postings": 6,
-        "share": 0.545
+        "skill": "TypeScript",
+        "postings": 47,
+        "share": 0.5
       },
       {
         "skill": "AWS",
-        "postings": 5,
-        "share": 0.455
+        "postings": 47,
+        "share": 0.5
       },
       {
-        "skill": "Git",
-        "postings": 5,
-        "share": 0.455
-      },
-      {
-        "skill": "Go",
-        "postings": 5,
-        "share": 0.455
-      },
-      {
-        "skill": "SQL",
-        "postings": 5,
-        "share": 0.455
+        "skill": "Python",
+        "postings": 44,
+        "share": 0.468
       },
       {
         "skill": "JavaScript",
-        "postings": 4,
-        "share": 0.364
+        "postings": 35,
+        "share": 0.372
       },
       {
-        "skill": "TypeScript",
-        "postings": 4,
-        "share": 0.364
+        "skill": "Git",
+        "postings": 33,
+        "share": 0.351
       },
       {
-        "skill": "ETL",
-        "postings": 4,
-        "share": 0.364
+        "skill": "Go",
+        "postings": 29,
+        "share": 0.309
+      },
+      {
+        "skill": "SQL",
+        "postings": 27,
+        "share": 0.287
+      },
+      {
+        "skill": "React",
+        "postings": 27,
+        "share": 0.287
       }
     ],
     "seniority_hits": {
-      "senior_titles": 6.0,
-      "share": 0.545
+      "senior_titles": 40.0,
+      "share": 0.426
     }
   }
 }

@@ -317,26 +317,49 @@ def posting_key(posting: Posting) -> str:
     return "|".join([_slug(posting.company), _slug(posting.title), _slug(posting.city or "")])
 
 
-def dedupe(postings: Iterable[Posting]) -> tuple[list[Posting], int]:
-    """Drop duplicates, preferring the copy that carries salary information."""
+def dedupe(postings: Iterable[Posting]) -> tuple[list[Posting], list[dict]]:
+    """Drop duplicates, preferring the copy that carries salary information.
+
+    Returns the kept postings and one record per dropped copy, so a run can show
+    what it removed instead of only how many.
+    """
     seen: dict[str, Posting] = {}
     seen_urls: set[str] = set()
-    removed = 0
+    removed: list[dict] = []
     for posting in postings:
         key = posting_key(posting)
         url = (posting.url or "").split("?")[0]
         if url and url in seen_urls:
-            removed += 1
+            removed.append(_duplicate_record(posting, key, "same url"))
             continue
         if key in seen:
             kept = seen[key]
-            if kept.salary is None and posting.salary is not None:
+            replaced = kept.salary is None and posting.salary is not None
+            if replaced:
+                # The copy that loses is the one without pay, not the one arriving.
+                removed.append(_duplicate_record(kept, key, "kept the copy with pay"))
                 seen[key] = posting
                 if url:
                     seen_urls.add(url)
-            removed += 1
+            else:
+                removed.append(_duplicate_record(posting, key, "first copy kept"))
             continue
         seen[key] = posting
         if url:
             seen_urls.add(url)
     return list(seen.values()), removed
+
+
+def _duplicate_record(posting: Posting, key: str, reason: str) -> dict:
+    return {
+        "key": key,
+        "reason": reason,
+        "dropped": {
+            "title": posting.title,
+            "company": posting.company,
+            "city": posting.city,
+            "provider": posting.provider,
+            "provider_id": posting.provider_id,
+            "has_salary": posting.salary is not None,
+        },
+    }

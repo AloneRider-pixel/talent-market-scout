@@ -1,50 +1,56 @@
-# Talent market brief: Software engineer in Austin
+# Talent market brief: Software Engineer in Austin, Texas
 
-In Austin, 11 software engineering postings were analyzed over the past month, showing a mix of on‑site, hybrid, and remote roles. About 55% of the listings are senior‑level positions, suggesting a competitive environment for experienced engineers. Remote and hybrid work are common, and only one posting disclosed a salary of $207,500 per year.
+94 relevant postings for software engineer in Texas, dated between 2026-07-09 and 2026-12-12. Pay evidence: $144,375 to $199,825 per year. TypeScript is the most requested skill, named in 47 of 94 postings.
 
 ## Insights
 
 | Insight | Confidence | Postings behind it |
 | --- | --- | --- |
-| 11 relevant postings from 10 employers in the search window | medium | 11 |
-| 5 of 11 dated postings (45%) went up in the last 14 days | medium | 11 |
-| Only 1 of 11 postings disclose pay ($207,500 per year); too few for a range | low | 1 |
-| Python is the most requested skill, named in 6 of 11 postings (55%). Employers most frequently require Python, AWS, Git, Go, and SQL. | medium | 6 |
+| 94 relevant postings from 50 employers in the search window | high | 94 |
+| 15 of 94 dated postings (16%) went up in the last 14 days | high | 94 |
+| Median annual pay is $166,400 with the middle 50% between $144,375 to $199,825; 14 of 94 postings (15%) disclose pay | medium | 14 |
+| TypeScript is the most requested skill, named in 47 of 94 postings (50%) | high | 47 |
+| 40 of 94 postings (43%) carry senior or lead titles, above the level the request asked for (mid-level); advertising a mid-level title, or filtering the senior roles out, is what matches this brief | high | 40 |
 
 ## Recommendation
 
-- **Title to advertise:** Software Engineer – Backend (Python/AWS)
-- **Salary band:** Only 1 posting disclosed pay ($207,500 per year); treat it as a single data point
-- **Skills to lead the job description with:** Python, AWS, Git, Go, SQL
+- **Title to advertise:** Software Engineer
+- **Salary band:** $144,375 to $199,825 per year
+- **Skills to lead the job description with:** TypeScript, AWS, Python, JavaScript
 
 ## Hiring outlook
 
-**Competitive.** With 11 recent postings and 54.5% senior titles, the market appears competitive for software engineers in Austin.
+**Hard to fill.** 94 postings from 50 employers, with 43% senior titles.
 
 ## Numbers behind the brief
 
-- Postings analysed: 11
-- Dropped for being outside the requested location: 11
-- Posting dates: 2026-11-03 to 2026-12-09
-- Top employers: Rockstar (2), Actionstep (1), Invicti Security (1), Jiffy (1), Senseye (1)
-- Pay disclosed in 1 postings (9% of 11)
-- Most requested skills: Python 55%, AWS 46%, Git 46%, Go 46%, SQL 46%, JavaScript 36%, TypeScript 36%, ETL 36%
+- Postings analysed: 94
+- Posting dates: 2026-07-09 to 2026-12-12
+- Top employers: Weekday AI (16), Bask Health (14), Pavago (3), Sapsol Technologies Inc (3), OmniOn Power Inc. (2)
+- Pay disclosed in 14 postings (15% of 94)
+- Most requested skills: TypeScript 50%, AWS 50%, Python 47%, JavaScript 37%, Git 35%, Go 31%, SQL 29%, React 29%
 
 ## Run notes
 
-- Intake: Both the role "Engineer" and the location "Texas" are ambiguous and could refer to many disciplines or specific cities.
-- Asked 3 clarifying question(s) and resumed with answers.
-- Plan: 4 title variant(s), 45-day window.
-- Fetch: 4 tool call(s), 36 raw postings, 22 after removing 14 duplicate(s).
-- Analysed 11 postings after dropping 11 outside the requested location.
-- Outlook 'Competitive' with medium confidence, from posting volume and seniority mix.
-- An interpretation for 'demand' was dropped because it restated a number.
-- An interpretation for 'recency' was dropped because it restated a number.
-- An interpretation for 'pay' was dropped because it restated a number.
-- Asked: What type of engineering role are you looking for (e.g., software, civil, mechanical, etc.)? Answered: Software engineering, mainly backend and platform roles.
-- Asked: Are you targeting a specific city in Texas or the state overall? Answered: Austin, Texas is the metro I mean, not the whole state.
-- Asked: Do you have a preferred seniority level (e.g., junior, mid, senior)? Answered: Mid-level, around 3 to 5 years of experience. On-site or hybrid is fine.
-- 11 postings analysed, 1 with pay disclosed.
+- Intake: 'engineer' does not say which discipline and 'texas' is a region, not a city.
+- Asked 2 clarifying question(s) and resumed with answers.
+- Plan: 1 title variant(s), 45-day window.
+- Fetch: 1 tool call(s), 16 postings returned, 16 kept after removing 0 duplicate(s): Overlapping searches can return the same URL; similar company, title and city also count as a match.
+- Screening: 8 of 16 kept (title relevance dropped 2, other locations 0, older than 45 days 6).
+- Broadened the search (attempt 1 of 2) after 8 relevant postings, below the minimum of 12: date window 45 -> 90 days
+- Fetch: 1 tool call(s), 16 postings returned, 16 kept after removing 0 duplicate(s): Overlapping searches can return the same URL; similar company, title and city also count as a match.
+- Screening: 8 of 16 kept (title relevance dropped 2, other locations 0, older than 90 days 6).
+- Broadened the search (attempt 2 of 2) after 8 relevant postings, below the minimum of 12: location Austin, Texas -> Texas; date window 90 -> 180 days
+- Fetch: 1 tool call(s), 120 postings returned, 117 kept after removing 3 duplicate(s): Overlapping searches can return the same URL; similar company, title and city also count as a match.
+- Screening: 94 of 117 kept (title relevance dropped 5, other locations 8, older than 180 days 10).
+- Analysed 94 postings after dropping 0 outside the requested location.
+- The request asked for a level and some sampled titles are above it; the brief says what to do about that.
+- Outlook 'Hard to fill' with high confidence, from posting volume and seniority mix.
+- The brief text came from the fallback path; the model was not configured or did not return valid output.
+- Asked: Which kind of engineer do you mean? For example software, civil or mechanical. Answered: Mid-level Software Engineer, 3 to 5 years
+- Asked: Which city or metro in Texas do you mean? Answered: Austin, Texas
+- The final search covered Texas; the results are not specific to Austin, Texas.
+- 94 postings analysed, 14 with pay disclosed.
 
 ---
 

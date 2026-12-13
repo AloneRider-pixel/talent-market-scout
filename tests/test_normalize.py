@@ -54,7 +54,9 @@ def test_dedupe_collapses_same_role_and_keeps_the_one_with_pay():
         salary=parse_salary("12-18 LPA"),
     )
     kept, removed = dedupe([without_pay, with_pay])
-    assert removed == 1
+    assert len(removed) == 1
+    assert removed[0]["reason"] == "kept the copy with pay"
+    assert removed[0]["dropped"]["provider_id"] == "1"
     assert kept[0].salary is not None
 
 

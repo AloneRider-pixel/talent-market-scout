@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import logging
+import os
 import re
 import time
 from typing import Any, Sequence
@@ -23,14 +24,17 @@ def get_llm(cfg: Settings | None = None, temperature: float | None = None) -> Ba
     openai: OPENAI_API_KEY
     """
     cfg = cfg or settings()
+    key = "OPENAI_API_KEY" if cfg.provider == "openai" else "GROQ_API_KEY"
+    if not os.getenv(key):
+        raise StructuredOutputError("No model key configured")
     temp = cfg.temperature if temperature is None else temperature
     if cfg.provider == "openai":
         from langchain_openai import ChatOpenAI
 
-        return ChatOpenAI(model=cfg.model, temperature=temp)
+        return ChatOpenAI(model=cfg.model, temperature=temp, timeout=12, max_retries=0)
     from langchain_groq import ChatGroq
 
-    return ChatGroq(model=cfg.model, temperature=temp)
+    return ChatGroq(model=cfg.model, temperature=temp, timeout=12, max_retries=0)
 
 
 class StructuredOutputError(RuntimeError):
@@ -74,7 +78,7 @@ def structured(
             return schema.model_validate(result)
         except Exception as exc:  # provider error, validation error, rate limit
             last_error = exc
-            log.warning("structured output attempt %s/%s failed: %s", attempt, attempts, exc)
+            log.warning("structured output attempt %s/%s failed: %s", attempt, attempts, type(exc).__name__)
             if _is_rate_limit(exc) and attempt < attempts:
                 time.sleep(_retry_after(exc, default=6.0 * attempt))
                 continue

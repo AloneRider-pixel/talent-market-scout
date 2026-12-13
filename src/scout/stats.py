@@ -249,6 +249,34 @@ def outlook_label(stats: MarketStats) -> tuple[Outlook, Confidence]:
     return label, confidence_for(n)
 
 
+def seniority_fit_insight(stats: MarketStats, asked: str | None) -> Insight | None:
+    """When the client asked for a level and most postings are above it, say so.
+
+    This is the difference between reporting a number and using it: 55% senior
+    titles is not a fact about the market, it is a fact about what the client will
+    be competing against for the level they asked for.
+    """
+    if not asked or stats.n_postings < 5:
+        return None
+    share = stats.seniority_hits.get("share", 0.0)
+    senior_titles = int(stats.seniority_hits.get("senior_titles", 0))
+    asked_low = asked.lower()
+    if any(word in asked_low for word in ("senior", "lead", "principal", "staff")):
+        return None
+    if share < 0.35:
+        return None
+    return Insight(
+        key="seniority_fit",
+        statement=(
+            f"{senior_titles} of {stats.n_postings} postings ({round(100 * share)}%) carry senior or lead titles, "
+            f"above the level the request asked for ({asked}); advertising a mid-level title, or filtering the "
+            f"senior roles out, is what matches this brief"
+        ),
+        evidence_n=senior_titles,
+        confidence=confidence_for(senior_titles),
+    )
+
+
 def build_insights(stats: MarketStats, recent: tuple[int, int], currency_hint: str) -> list[Insight]:
     """Insight statements with their evidence count and confidence tag."""
     n = stats.n_postings

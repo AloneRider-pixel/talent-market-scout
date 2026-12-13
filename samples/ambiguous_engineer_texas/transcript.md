@@ -4,36 +4,56 @@
 
 ## Pause 1: clarify
 
-_Why:_ Both the role "Engineer" and the location "Texas" are ambiguous and could refer to many disciplines or specific cities.
+_Why:_ 'engineer' does not say which discipline and 'texas' is a region, not a city.
 
-- **Q:** What type of engineering role are you looking for (e.g., software, civil, mechanical, etc.)?
-  **A:** Software engineering, mainly backend and platform roles.
-- **Q:** Are you targeting a specific city in Texas or the state overall?
-  **A:** Austin, Texas is the metro I mean, not the whole state.
-- **Q:** Do you have a preferred seniority level (e.g., junior, mid, senior)?
-  **A:** Mid-level, around 3 to 5 years of experience. On-site or hybrid is fine.
+- **Q:** Which kind of engineer do you mean? For example software, civil or mechanical.
+  **A:** Mid-level Software Engineer, 3 to 5 years
+- **Q:** Which city or metro in Texas do you mean?
+  **A:** Austin, Texas
 
 ## What the agent did
 
-- Intake: Both the role "Engineer" and the location "Texas" are ambiguous and could refer to many disciplines or specific cities.
-- Asked 3 clarifying question(s) and resumed with answers.
-- Plan: 4 title variant(s), 45-day window.
-- Fetch: 4 tool call(s), 36 raw postings, 22 after removing 14 duplicate(s).
-- Analysed 11 postings after dropping 11 outside the requested location.
-- Outlook 'Competitive' with medium confidence, from posting volume and seniority mix.
-- An interpretation for 'demand' was dropped because it restated a number.
-- An interpretation for 'recency' was dropped because it restated a number.
-- An interpretation for 'pay' was dropped because it restated a number.
-- Asked: What type of engineering role are you looking for (e.g., software, civil, mechanical, etc.)? Answered: Software engineering, mainly backend and platform roles.
-- Asked: Are you targeting a specific city in Texas or the state overall? Answered: Austin, Texas is the metro I mean, not the whole state.
-- Asked: Do you have a preferred seniority level (e.g., junior, mid, senior)? Answered: Mid-level, around 3 to 5 years of experience. On-site or hybrid is fine.
-- 11 postings analysed, 1 with pay disclosed.
+- Intake: 'engineer' does not say which discipline and 'texas' is a region, not a city.
+- Asked 2 clarifying question(s) and resumed with answers.
+- Plan: 1 title variant(s), 45-day window.
+- Fetch: 1 tool call(s), 16 postings returned, 16 kept after removing 0 duplicate(s): Overlapping searches can return the same URL; similar company, title and city also count as a match.
+- Screening: 8 of 16 kept (title relevance dropped 2, other locations 0, older than 45 days 6).
+- Broadened the search (attempt 1 of 2) after 8 relevant postings, below the minimum of 12: date window 45 -> 90 days
+- Fetch: 1 tool call(s), 16 postings returned, 16 kept after removing 0 duplicate(s): Overlapping searches can return the same URL; similar company, title and city also count as a match.
+- Screening: 8 of 16 kept (title relevance dropped 2, other locations 0, older than 90 days 6).
+- Broadened the search (attempt 2 of 2) after 8 relevant postings, below the minimum of 12: location Austin, Texas -> Texas; date window 90 -> 180 days
+- Fetch: 1 tool call(s), 120 postings returned, 117 kept after removing 3 duplicate(s): Overlapping searches can return the same URL; similar company, title and city also count as a match.
+- Screening: 94 of 117 kept (title relevance dropped 5, other locations 8, older than 180 days 10).
+- Analysed 94 postings after dropping 0 outside the requested location.
+- The request asked for a level and some sampled titles are above it; the brief says what to do about that.
+- Outlook 'Hard to fill' with high confidence, from posting volume and seniority mix.
+- The brief text came from the fallback path; the model was not configured or did not return valid output.
+- Asked: Which kind of engineer do you mean? For example software, civil or mechanical. Answered: Mid-level Software Engineer, 3 to 5 years
+- Asked: Which city or metro in Texas do you mean? Answered: Austin, Texas
+- The final search covered Texas; the results are not specific to Austin, Texas.
+- 94 postings analysed, 14 with pay disclosed.
+
+## Duplicates removed
+
+120 postings came back from the API, 117 were kept, 3 duplicates were removed.
+
+| dropped title | company | city | provider | why |
+| --- | --- | --- | --- | --- |
+| Senior Software Engineer | AmeriSave |  | workable | same url |
+| Senior Software Engineer | Raydar |  | workable | first copy kept |
+| Senior Software Engineer | Raydar |  | workable | first copy kept |
+
+## Widening
+
+- Attempt 1: 8 relevant postings, below the minimum of 12. date window 45 -> 90 days.
+- Attempt 2: 8 relevant postings, below the minimum of 12. location Austin, Texas -> Texas; date window 90 -> 180 days.
+
+Widening stopped after 2 attempt(s); the limit is two.
 
 ## Tool calls
 
 | provider | query | location | returned |
 | --- | --- | --- | --- |
-| workable | Backend Software Engineer | Austin, Texas, USA | 10 |
-| workable | Platform Engineer | Austin, Texas, USA | 5 |
-| workable | Software Engineer | Austin, Texas, USA | 16 |
-| workable | Backend Developer | Austin, Texas, USA | 5 |
+| workable | Software Engineer | Austin, Texas | 16 |
+| workable | Software Engineer | Austin, Texas | 16 |
+| workable | Software Engineer | Texas | 120 |

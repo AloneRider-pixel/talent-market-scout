@@ -42,7 +42,6 @@ def render_markdown(brief: MarketBrief) -> str:
     add("## Numbers behind the brief")
     add("")
     add(f"- Postings analysed: {stats.n_postings}")
-    add(f"- Dropped for being outside the requested location: {stats.n_after_location_filter}")
     if stats.date_oldest and stats.date_newest:
         add(f"- Posting dates: {stats.date_oldest} to {stats.date_newest}")
     if stats.top_employers:

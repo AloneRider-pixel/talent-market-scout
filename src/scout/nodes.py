@@ -14,7 +14,7 @@ from typing import Any, Callable
 from langchain_core.messages import HumanMessage, SystemMessage, ToolMessage
 from langgraph.types import interrupt
 
-from . import prompts
+from . import prompts, rules
 from .config import Settings, settings
 from .jobs_api import build_search_tool
 from .llm import StructuredOutputError, get_llm, structured, tool_llm
@@ -31,9 +31,11 @@ from .models import (
     SearchPlan,
 )
 from .normalize import dedupe
+from .stats import filter_by_location, filter_by_relevance, filter_by_window
 from .state import ScoutState
 from .stats import (
     build_insights,
+    seniority_fit_insight,
     compute_stats,
     confidence_for,
     outlook_label,
@@ -69,13 +71,8 @@ def intake(state: ScoutState, *, store=None) -> dict:
             [SystemMessage(content=prompts.INTAKE_SYSTEM), HumanMessage(content=prompt)],
         )
     except StructuredOutputError:
-        # Fail open, not closed: search the raw text as a role and let the user
-        # see what happened in the run notes.
-        request = HiringRequest(role=state["request_raw"][:120], location="unspecified")
-        result = IntakeResult(request=request, check=AmbiguityCheck(
-            is_ambiguous=True, reason="The request could not be parsed by the model.",
-            questions=["Which job title should I search for, and in which city or country?"],
-        ))
+        request = rules.parse_request(state["request_raw"])
+        result = IntakeResult(request=request, check=rules.check_ambiguity(request))
 
     request = result.request
     notes = []
@@ -168,7 +165,7 @@ def _merge_answers(request: HiringRequest, pairs: list[QAPair]) -> tuple[HiringR
         return merged, assumptions
     except StructuredOutputError:
         # Keep the original request and note that the answers were recorded but not applied.
-        return request, [f"Answers recorded but not applied: {qa}"]
+        return rules.merge_answers(request, pairs)
 
 
 # ---------------------------------------------------------------------------
@@ -186,11 +183,7 @@ def plan(state: ScoutState) -> dict:
             ],
         )
     except StructuredOutputError:
-        search_plan = SearchPlan(
-            title_variants=[request.role],
-            location=request.location,
-            rationale="Model call failed; searched the request exactly as given.",
-        )
+        search_plan = rules.make_plan(request)
     return {
         "plan": search_plan.model_dump(),
         "run_notes": [f"Plan: {len(search_plan.title_variants)} title variant(s), {search_plan.date_window_days}-day window."],
@@ -227,7 +220,10 @@ def fetch(state: ScoutState, cfg: Settings | None = None) -> dict:
     queries: list[dict] = []
     errors: list[str] = []
     search_tool = build_search_tool(collector, cfg.providers)
-    llm = tool_llm([search_tool], cfg)
+    try:
+        llm = tool_llm([search_tool], cfg)
+    except StructuredOutputError:
+        llm = None
     messages = [
         SystemMessage(content=prompts.TOOL_SYSTEM.format(max_calls=cfg.max_tool_rounds)),
         HumanMessage(
@@ -240,7 +236,13 @@ def fetch(state: ScoutState, cfg: Settings | None = None) -> dict:
 
     tool_calls_made = 0
     for _ in range(cfg.max_tool_rounds):
-        reply = llm.invoke(messages)
+        if llm is None:
+            break
+        try:
+            reply = llm.invoke(messages)
+        except Exception as exc:
+            errors.append(f"Model tool selection failed: {type(exc).__name__}")
+            break
         messages.append(reply)
         if not getattr(reply, "tool_calls", None):
             break
@@ -257,25 +259,41 @@ def fetch(state: ScoutState, cfg: Settings | None = None) -> dict:
 
     if tool_calls_made == 0:
         # Robustness: if the model will not call the tool, search the plan ourselves.
-        for title in search_plan.title_variants:
+        for title in search_plan.title_variants[:max(1, cfg.max_tool_rounds)]:
             output = search_tool.invoke(
                 {"role": title, "location": search_plan.location, "limit": search_plan.target_postings}
             )
             _record_tool_output(output, queries, errors)
+            tool_calls_made += 1
             if len(collector) >= search_plan.target_postings:
                 break
 
-    postings, removed = dedupe(collector)
+    postings, duplicates = dedupe(collector)
+    # The count the routing edge sees has to be the count the brief will use, so
+    # relevance, location and date screening happens here rather than later.
+    relevant, irrelevant = filter_by_relevance(postings, request.role, search_plan.title_variants)
+    in_place, elsewhere = filter_by_location(relevant, search_plan.location)
+    in_window, stale = filter_by_window(in_place, search_plan.date_window_days)
+    screened = in_window
     notes = [
-        f"Fetch: {tool_calls_made} tool call(s), {len(collector)} raw postings, "
-        f"{len(postings)} after removing {removed} duplicate(s)."
+        f"Fetch: {tool_calls_made} tool call(s), {len(collector)} postings returned, "
+        f"{len(postings)} kept after removing {len(duplicates)} duplicate(s): "
+        "Overlapping searches can return the same URL; similar company, title and city also count as a match."
     ]
+    notes.append(
+        f"Screening: {len(screened)} of {len(postings)} kept "
+        f"(title relevance dropped {irrelevant}, other locations {elsewhere}, older than "
+        f"{search_plan.date_window_days} days {stale})."
+    )
     if errors:
         notes.append("Provider problems: " + "; ".join(errors))
     return {
-        "postings": [p.model_dump() for p in postings],
+        "postings": [p.model_dump() for p in screened],
+        "postings_raw": len(collector),
+        "postings_deduped": len(postings),
+        "duplicates": duplicates,
         "queries": queries,
-        "provider_errors": errors,
+        "provider_errors": state.get("provider_errors", []) + errors,
         "run_notes": notes,
     }
 
@@ -320,16 +338,61 @@ def broaden(state: ScoutState, cfg: Settings | None = None) -> dict:
         )
     except StructuredOutputError:
         widened = _widen_plan(search_plan, attempt)
-    if widened.model_dump() == search_plan.model_dump():
+    if not _is_wider(search_plan, widened):
         widened = _widen_plan(search_plan, attempt)
+    before = {
+        "titles": search_plan.title_variants,
+        "location": search_plan.location,
+        "date_window_days": search_plan.date_window_days,
+    }
+    after = {
+        "titles": widened.title_variants,
+        "location": widened.location,
+        "date_window_days": widened.date_window_days,
+    }
+    # The change is described from the diff, not from the model's own account of
+    # what it did, so the log cannot claim a change that did not happen.
+    changes = []
+    if before["location"] != after["location"]:
+        changes.append(f"location {before['location']} -> {after['location']}")
+    if before["date_window_days"] != after["date_window_days"]:
+        changes.append(f"date window {before['date_window_days']} -> {after['date_window_days']} days")
+    added = [t for t in after["titles"] if t not in before["titles"]]
+    if added:
+        changes.append("titles added " + ", ".join(added))
+    if not changes:
+        changes.append("no material change; deterministic widening applied instead")
+    entry = {
+        "attempt": attempt,
+        "postings_before": found,
+        "minimum": search_plan.min_postings,
+        "from": before,
+        "to": after,
+        "changes": changes,
+        "model_reason": widened.rationale,
+    }
     return {
         "plan": widened.model_dump(),
         "broaden_rounds": attempt,
+        "broaden_log": [entry],
         "run_notes": [
-            f"Broadened the search (attempt {attempt} of {cfg.max_broaden_rounds}) after only {found} postings: "
-            f"{widened.rationale}"
+            f"Broadened the search (attempt {attempt} of {min(2, cfg.max_broaden_rounds)}) after {found} relevant postings, "
+            f"below the minimum of {search_plan.min_postings}: " + "; ".join(changes)
         ],
     }
+
+
+def _is_wider(before: SearchPlan, after: SearchPlan) -> bool:
+    """A revision only counts if it widens: more titles, a longer window, more
+    postings, or a broader location. A model that quietly narrows the search is
+    overruled, because the retry budget has to buy more postings."""
+    if after.location.strip().lower() != before.location.strip().lower():
+        return True
+    return (
+        len(after.title_variants) > len(before.title_variants)
+        or after.date_window_days > before.date_window_days
+        or after.target_postings > before.target_postings
+    )
 
 
 def _widen_plan(plan: SearchPlan, attempt: int) -> SearchPlan:
@@ -338,7 +401,7 @@ def _widen_plan(plan: SearchPlan, attempt: int) -> SearchPlan:
     titles = list(plan.title_variants)
     if attempt == 1:
         extra = _broader_title(titles[0])
-        if extra and extra not in titles:
+        if extra and extra.lower() not in BROAD_TITLE_WORDS and extra not in titles:
             titles.append(extra)
         return plan.model_copy(update={
             "title_variants": titles[:4],
@@ -371,7 +434,7 @@ def route_after_fetch(state: ScoutState, cfg: Settings | None = None) -> str:
     minimum = int(plan.get("min_postings", 12))
     found = len(state.get("postings", []))
     rounds = int(state.get("broaden_rounds", 0))
-    if found < minimum and rounds < cfg.max_broaden_rounds:
+    if found < minimum and rounds < min(2, cfg.max_broaden_rounds):
         return "broaden"
     return "analyze_stats"
 
@@ -473,6 +536,13 @@ def build_brief(state: ScoutState) -> dict:
 
     recent = recent_share(postings, days=14)
     insights = build_insights(stats, recent, request.currency or stats.salary.currency)
+    notes = []
+    fit = seniority_fit_insight(stats, request.seniority)
+    if fit is not None:
+        insights.append(fit)
+        notes.append(
+            "The request asked for a level and some sampled titles are above it; the brief says what to do about that."
+        )
     outlook, outlook_confidence = outlook_label(stats)
 
     observations = [
@@ -480,7 +550,7 @@ def build_brief(state: ScoutState) -> dict:
         for batch in sorted(state.get("batch_observations", []), key=lambda b: b.get("batch_index", 0))
         for line in batch.get("observations", [])
     ][:12]
-    notes = [
+    notes += [
         f"Outlook {outlook!r} with {outlook_confidence} confidence, from posting volume and seniority mix."
     ]
 
@@ -503,8 +573,8 @@ def build_brief(state: ScoutState) -> dict:
             ],
         )
     except StructuredOutputError:
-        draft = _fallback_draft(stats, insights, outlook)
-        notes.append("The brief text came from the fallback path because the model call failed.")
+        draft = rules.brief_draft(stats, insights, outlook, request.model_copy(update={"location": plan.get("location", request.location)}))
+        notes.append("The brief text came from the fallback path; the model was not configured or did not return valid output.")
 
     allowed_skills = [s.skill for s in stats.top_skills]
     chosen = [skill for skill in draft.top_skills if skill in allowed_skills][:5]
@@ -527,6 +597,7 @@ def build_brief(state: ScoutState) -> dict:
         notes.append("The summary contains no figure from the statistics.")
 
     summary = _scrub_single_point(draft.summary.strip(), stats, notes)
+    summary = _scrub_vague_window(summary, stats, notes)
 
     run_notes = list(state.get("run_notes", [])) + notes
     for pair in state.get("answers", []):
@@ -535,6 +606,10 @@ def build_brief(state: ScoutState) -> dict:
         run_notes.append(f"Assumption: {assumption}")
     if not state.get("answers"):
         run_notes.append("No clarifying questions were needed.")
+    if stats.n_postings < int(plan.get("min_postings", 12)):
+        run_notes.append("The final sample was below the target minimum; do not read it as a count of the whole market.")
+    if plan.get("location") and plan["location"].casefold() != request.location.casefold():
+        run_notes.append(f"The final search covered {plan['location']}; the results are not specific to {request.location}.")
     run_notes.append(f"{stats.n_postings} postings analysed, {stats.salary.disclosed} with pay disclosed.")
 
     brief = MarketBrief(
@@ -543,7 +618,14 @@ def build_brief(state: ScoutState) -> dict:
             "plan": plan,
             "queries": state.get("queries", []),
             "postings_fetched": len(postings),
+            "dedupe": {
+                "returned": state.get("postings_raw", len(postings)),
+                "kept": state.get("postings_deduped", len(postings)),
+                "removed": len(state.get("duplicates", [])),
+                "examples": state.get("duplicates", [])[:10],
+            },
             "broaden_rounds": state.get("broaden_rounds", 0),
+            "broaden_log": state.get("broaden_log", []),
             "provider_errors": state.get("provider_errors", []),
         },
         summary=summary,
@@ -554,7 +636,7 @@ def build_brief(state: ScoutState) -> dict:
             top_skills=chosen,
         ),
         outlook=outlook,
-        outlook_reason=draft.outlook_reason.strip(),
+        outlook_reason=draft.outlook_reason.strip() if stats.n_postings else "No relevant evidence; the required label is a placeholder, not a hiring assessment.",
         run_notes=run_notes,
         stats=stats,
     )
@@ -569,6 +651,19 @@ def _scrub_single_point(summary: str, stats: MarketStats, notes: list[str]) -> s
     fixed = re.sub(r"median (salary|pay)", r"the single disclosed \1", fixed, flags=re.I)
     if fixed != summary:
         notes.append("The summary called a single disclosed salary a median; it was reworded.")
+    return fixed
+
+
+VAGUE_WINDOW = re.compile(r"(?:over|in|during|across) the (?:past|last) (?:month|few weeks|six weeks|quarter)", re.I)
+
+
+def _scrub_vague_window(summary: str, stats: MarketStats, notes: list[str]) -> str:
+    """Say the dates the postings actually carry, not "over the past month"."""
+    if not (stats.date_oldest and stats.date_newest) or not VAGUE_WINDOW.search(summary):
+        return summary
+    fixed = VAGUE_WINDOW.sub(f"between {stats.date_oldest} and {stats.date_newest}", summary)
+    if fixed != summary:
+        notes.append("A vague time span in the summary was replaced with the postings' actual date range.")
     return fixed
 
 
