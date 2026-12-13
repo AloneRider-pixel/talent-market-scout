@@ -54,4 +54,4 @@
 
 ---
 
-_Numbers come from the postings fetched during this run and are computed in code. Language is written by the model from those numbers. See the README for the method and the write-up for known limits._
+_Numbers come from the postings fetched during this run and are computed in code. Narrative uses a model when configured and a template otherwise. See the README for the method and the write-up for known limits._

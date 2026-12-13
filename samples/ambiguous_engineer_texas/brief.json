@@ -45,14 +45,14 @@
       "removed": 3,
       "examples": [
         {
-          "key": "amerisave|senior-software-engineer|",
+          "key": "raydar|senior-software-engineer|",
           "reason": "same url",
           "dropped": {
             "title": "Senior Software Engineer",
-            "company": "AmeriSave",
+            "company": "Raydar",
             "city": null,
             "provider": "workable",
-            "provider_id": "adc22065-446d-4e82-8439-6c187f2ba33a",
+            "provider_id": "826c1b8f-e247-4eac-ac1f-719c33c6c375",
             "has_salary": true
           }
         },
