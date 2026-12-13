@@ -17,7 +17,7 @@ from langgraph.types import interrupt
 from . import prompts, rules
 from .config import Settings, settings
 from .jobs_api import build_search_tool
-from .llm import StructuredOutputError, get_llm, structured, tool_llm
+from .llm import StructuredOutputError, get_llm, invoke_tool_selection, structured, tool_llm
 from .models import (
     AmbiguityCheck,
     BatchObservation,
@@ -252,13 +252,18 @@ def fetch(state: ScoutState, cfg: Settings | None = None) -> dict:
     ]
 
     tool_calls_made = 0
+    tool_notes = []
+
+    def record_retry(attempt, delay):
+        tool_notes.append(f"Tool selection rate-limited on attempt {attempt}/3; retrying after {delay:.1f}s.")
+
     for _ in range(cfg.max_tool_rounds):
         if llm is None:
             break
         try:
-            reply = llm.invoke(messages)
+            reply = invoke_tool_selection(llm, messages, record_retry)
         except Exception as exc:
-            errors.append(f"Model tool selection failed: {type(exc).__name__}")
+            tool_notes.append(f"Model tool selection stopped after {type(exc).__name__}.")
             break
         messages.append(reply)
         if not getattr(reply, "tool_calls", None):
@@ -276,6 +281,11 @@ def fetch(state: ScoutState, cfg: Settings | None = None) -> dict:
             messages.append(ToolMessage(content=str(output), tool_call_id=call["id"]))
             tool_calls_made += 1
             _record_tool_output(output, queries, errors)
+
+    if tool_calls_made:
+        tool_notes.append(f"Model selected {tool_calls_made} jobs tool call(s) in this fetch.")
+    else:
+        tool_notes.append("Used planned-query fallback for jobs tool calls (no usable model selection).")
 
     if tool_calls_made == 0:
         # Robustness: if the model will not call the tool, search the plan ourselves.
@@ -302,7 +312,7 @@ def fetch(state: ScoutState, cfg: Settings | None = None) -> dict:
         in_place, elsewhere = filter_by_location(relevant, filter_location)
     in_window, stale = filter_by_window(in_place, search_plan.date_window_days)
     screened = in_window
-    notes = [
+    notes = tool_notes + [
         f"Fetch: {tool_calls_made} tool call(s), {len(collector)} postings returned, "
         f"{len(postings)} kept after removing {len(duplicates)} duplicate(s): "
         "Overlapping searches can return the same URL; similar company, title and city also count as a match."

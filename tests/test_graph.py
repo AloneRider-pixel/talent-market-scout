@@ -151,3 +151,40 @@ def test_clarified_city_is_preserved_by_both_widenings(patched):
     assert [p["plan"]["location"] for p in (first, second)] == ["Austin, Texas"] * 2
     assert [p["plan"]["date_window_days"] for p in (first, second)] == [90, 135]
     assert all(p["plan"]["title_variants"] == ["Software Engineer"] for p in (first, second))
+
+
+@pytest.mark.parametrize("rate_limits, expected_invokes, selected_by_model", [(1, 2, True), (3, 3, False)])
+def test_tool_selection_retries_before_using_planned_queries(monkeypatch, rate_limits, expected_invokes, selected_by_model):
+    from scout.config import Settings
+    from scout import llm
+
+    waits, queries = [], []
+    class RateLimitError(Exception):
+        pass
+
+    class LimitedModel:
+        seen = 0
+
+        def invoke(self, messages):
+            self.seen += 1
+            if self.seen <= rate_limits:
+                raise RateLimitError("429: try again in 500ms")
+            return FakeModel().invoke(messages)
+
+    model = LimitedModel()
+    class Tool:
+        def invoke(self, args):
+            queries.append(args["location"])
+            return '{"providers": [], "errors": []}'
+
+    monkeypatch.setattr(llm.time, "sleep", waits.append)
+    monkeypatch.setattr(nodes, "tool_llm", lambda *a: model)
+    monkeypatch.setattr(nodes, "build_search_tool", lambda *a: Tool())
+    request = HiringRequest(role="Data Analyst", location="Bengaluru")
+    plan = SearchPlan(title_variants=["Data Analyst"], location="Bengaluru", rationale="Test")
+    result = nodes.fetch({"request": request.model_dump(), "plan": plan.model_dump()}, Settings(max_tool_rounds=1))
+    assert model.seen == expected_invokes
+    assert waits == [1.0] * (expected_invokes - 1)
+    assert queries == ["Austin" if selected_by_model else "Bengaluru"]
+    assert any("Model selected" in n for n in result["run_notes"]) is selected_by_model
+    assert any("planned-query fallback" in n for n in result["run_notes"]) is not selected_by_model

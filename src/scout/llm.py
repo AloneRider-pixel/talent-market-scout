@@ -92,10 +92,31 @@ def _is_rate_limit(exc: Exception) -> bool:
 
 def _retry_after(exc: Exception, default: float = 6.0) -> float:
     """Honour the provider's 'try again in Ns' hint when it gives one."""
-    match = re.search(r"try again in ([0-9.]+)s", str(exc))
+    headers = getattr(getattr(exc, "response", None), "headers", {})
+    try:
+        seconds = float(headers.get("Retry-After", ""))
+        if 0 <= seconds <= 20:
+            return seconds + 0.25
+    except (TypeError, ValueError):
+        pass
+    match = re.search(r"try again in ([0-9.]+)\s*(ms|s)\b", str(exc), re.I)
     if match:
-        return min(20.0, float(match.group(1)) + 0.5)
+        seconds = float(match.group(1)) / (1000 if match.group(2).lower() == "ms" else 1)
+        return min(20.0, seconds + 0.5)
     return default
+
+
+def invoke_tool_selection(model, messages, on_retry):
+    """Retry a rate-limited model turn before falling back. No tool runs here."""
+    for attempt in range(1, 4):
+        try:
+            return model.invoke(messages)
+        except Exception as exc:
+            if attempt == 3 or not _is_rate_limit(exc):
+                raise
+            delay = _retry_after(exc, default=2.0 * attempt)
+            on_retry(attempt, delay)
+            time.sleep(delay)
 
 
 def tool_llm(tools: list[Any], cfg: Settings | None = None) -> BaseChatModel:
