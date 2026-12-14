@@ -1,0 +1,31 @@
+{
+  "returned": 40,
+  "kept": 38,
+  "removed": 2,
+  "examples": [
+    {
+      "key": "apna|software-developer|bengaluru",
+      "reason": "same url",
+      "dropped": {
+        "title": "Software Developer",
+        "company": "Apna",
+        "city": "Bengaluru",
+        "provider": "workable",
+        "provider_id": "9872cfe6-6170-41fc-9259-5832d5f0b303",
+        "has_salary": false
+      }
+    },
+    {
+      "key": "apna|full-stack-software-developer|bengaluru",
+      "reason": "first copy kept",
+      "dropped": {
+        "title": "Full Stack Software Developer",
+        "company": "Apna",
+        "city": "Bengaluru",
+        "provider": "workable",
+        "provider_id": "b2793946-4ddf-4431-99ce-fed8cd4dae48",
+        "has_salary": false
+      }
+    }
+  ]
+}

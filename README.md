@@ -29,8 +29,15 @@ On the second run, answer `Mid-level Software Engineer, 3 to 5 years` and `Austi
 
 ## Evidence
 
+**Start with the [model-selected tool calls](samples/model_tool_calls_bengaluru/transcript.md).** This Software Engineer search in Bengaluru used Groq to choose two real Workable calls and generate a schema-validated [brief](samples/model_tool_calls_bengaluru/brief.md). Two rate-limit retries recovered without switching to planned queries. The API returned 40 rows, 38 remained after dedupe, and 19 passed screening. To try this run with your own Groq key configured:
+
+```bash
+SCOUT_MODEL=openai/gpt-oss-20b SCOUT_MAX_TOOL_ROUNDS=2 SCOUT_BATCH_SIZE=20 \
+  python -m scout 'Software Engineer in Bengaluru, India' --save-dir /tmp/scout-model
+```
+
 - [Clear request](samples/clear_data_analyst_bangalore/transcript.md): skips clarification and shows returned, kept and deduped counts.
-- [Ambiguous request](samples/ambiguous_engineer_texas/transcript.md): two questions, same-thread resume, and the tool queries run after the answer.
+- [Ambiguous request](samples/ambiguous_engineer_texas/transcript.md): two questions, same-thread resume, and declared planned-query fallback after the answer.
 - [Thin request](samples/thin_technical_writer_coimbatore/transcript.md): two widening attempts, then a brief that flags wider geography and thin evidence.
 
 The clear and Austin briefs use Groq (`openai/gpt-oss-20b`) for schema-validated narrative over live Workable results. The transcripts log when rate limits switched tool selection to the planned-query fallback. The thin example is a live keyless run. Results can change as postings change. A specific city supplied during clarification stays fixed; widening extends only the date window. Samples below six relevant postings get no directional outlook. [Design write-up](WRITEUP.md) and [screen-share rehearsal](REHEARSAL.md).
